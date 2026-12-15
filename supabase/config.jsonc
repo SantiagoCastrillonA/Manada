@@ -457,6 +457,13 @@
     }
   },
 
+  "functions": {
+    // Called by pg_cron with its own x-cron-secret header, not by a signed-in user.
+    "send-reminders": {
+      "verify_jwt": false
+    }
+  },
+
   "edge_runtime": {
     "enabled": true,
     // Supported request policies: `oneshot`, `per_worker`.

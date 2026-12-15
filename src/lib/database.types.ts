@@ -227,6 +227,12 @@ isOneToOne: false
 isOneToOne: false
       referencedRelation: "pets"
       referencedColumns: ["id"]
+    },{
+      foreignKeyName: "medication_logs_reminder_id_fkey"
+      columns: ["reminder_id"]
+isOneToOne: false
+      referencedRelation: "reminders"
+      referencedColumns: ["id"]
     }
                   ]
                 },"medications": {
@@ -294,6 +300,58 @@ isOneToOne: false
                   }
                   Relationships: [
                     
+                  ]
+                },"push_subscriptions": {
+                  Row: {
+                    "auth": string,"created_at": string,"endpoint": string,"id": string,"last_used_at": string | null,"p256dh": string,"user_agent": string | null,"user_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "auth": string,"created_at"?: string,"endpoint": string,"id"?: string,"last_used_at"?: string | null,"p256dh": string,"user_agent"?: string | null,"user_id"?: string
+                  }
+                  Update: {
+                    "auth"?: string,"created_at"?: string,"endpoint"?: string,"id"?: string,"last_used_at"?: string | null,"p256dh"?: string,"user_agent"?: string | null,"user_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "push_subscriptions_user_id_fkey"
+      columns: ["user_id"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"reminders": {
+                  Row: {
+                    "active": boolean,"body": string | null,"created_at": string,"created_by": string | null,"ends_at": string | null,"household_id": string,"id": string,"kind": Database["public"]['Enums']["reminder_kind"],"last_sent_at": string | null,"next_at": string,"pet_id": string,"recurrence": Json | null,"snoozed_until": string | null,"source_id": string | null,"source_type": string | null,"title": string,"updated_at": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "active"?: boolean,"body"?: string | null,"created_at"?: string,"created_by"?: string | null,"ends_at"?: string | null,"household_id": string,"id"?: string,"kind": Database["public"]['Enums']["reminder_kind"],"last_sent_at"?: string | null,"next_at": string,"pet_id": string,"recurrence"?: Json | null,"snoozed_until"?: string | null,"source_id"?: string | null,"source_type"?: string | null,"title": string,"updated_at"?: string
+                  }
+                  Update: {
+                    "active"?: boolean,"body"?: string | null,"created_at"?: string,"created_by"?: string | null,"ends_at"?: string | null,"household_id"?: string,"id"?: string,"kind"?: Database["public"]['Enums']["reminder_kind"],"last_sent_at"?: string | null,"next_at"?: string,"pet_id"?: string,"recurrence"?: Json | null,"snoozed_until"?: string | null,"source_id"?: string | null,"source_type"?: string | null,"title"?: string,"updated_at"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "reminders_created_by_fkey"
+      columns: ["created_by"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "reminders_household_id_fkey"
+      columns: ["household_id"]
+isOneToOne: false
+      referencedRelation: "households"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "reminders_pet_id_fkey"
+      columns: ["pet_id"]
+isOneToOne: false
+      referencedRelation: "pets"
+      referencedColumns: ["id"]
+    }
                   ]
                 },"vaccinations": {
                   Row: {
@@ -382,11 +440,19 @@ isOneToOne: false
             "accept_invite":
 { Args: { "p_code": string }; Returns: string
                            },
+"advance_occurrence":
+{ Args: { "p_at": string,"p_now": string,"p_recurrence": Json }; Returns: string
+                           },
 "can_access_pet":
 { Args: { "p_pet_id": string }; Returns: boolean
                            },
 "can_edit_pet":
 { Args: { "p_pet_id": string }; Returns: boolean
+                           },
+"claim_due_reminders":
+{ Args: Record<PropertyKey, never>; Returns: {
+              "body": string,"household_id": string,"kind": Database["public"]['Enums']["reminder_kind"],"pet_id": string,"pet_name": string,"reminder_id": string,"source_id": string,"source_type": string,"title": string
+            }[]
                            },
 "generate_invite_code":
 { Args: Record<PropertyKey, never>; Returns: string
@@ -397,15 +463,27 @@ isOneToOne: false
 "is_household_member":
 { Args: { "p_household_id": string }; Returns: boolean
                            },
+"log_dose_from_reminder":
+{ Args: { "p_reminder_id": string }; Returns: string
+                           },
+"next_occurrence":
+{ Args: { "p_at": string,"p_recurrence": Json }; Returns: string
+                           },
 "pet_id_from_path":
 { Args: { "p_name": string }; Returns: string
                            },
+"register_push_subscription":
+{ Args: { "p_auth": string,"p_endpoint": string,"p_p256dh": string,"p_user_agent": string }; Returns: string
+                           },
 "shares_household_with":
 { Args: { "p_user_id": string }; Returns: boolean
+                           },
+"snooze_reminder":
+{ Args: { "p_minutes"?: number,"p_reminder_id": string }; Returns: string
                            }
           }
           Enums: {
-            "deworming_kind": "internal"|"external"|"both","document_kind": "vaccine_card"|"prescription"|"lab_result"|"invoice"|"other","food_type": "dry"|"wet"|"raw"|"homemade"|"seeds"|"live"|"other","household_role": "admin"|"editor"|"viewer","med_log_status": "given"|"skipped","med_schedule": "interval"|"as_needed"|"once","pet_sex": "male"|"female"|"unknown","pet_species": "dog"|"cat"|"bird"|"reptile"|"rodent"|"rabbit"|"fish"|"other"
+            "deworming_kind": "internal"|"external"|"both","document_kind": "vaccine_card"|"prescription"|"lab_result"|"invoice"|"other","food_type": "dry"|"wet"|"raw"|"homemade"|"seeds"|"live"|"other","household_role": "admin"|"editor"|"viewer","med_log_status": "given"|"skipped","med_schedule": "interval"|"as_needed"|"once","pet_sex": "male"|"female"|"unknown","pet_species": "dog"|"cat"|"bird"|"reptile"|"rodent"|"rabbit"|"fish"|"other","reminder_kind": "vaccine"|"deworming"|"medication"|"vet_appointment"|"food_restock"|"grooming"|"custom"
           }
           CompositeTypes: {
             [_ in never]: never
@@ -525,7 +603,7 @@ export const Constants = {
           }
         },"public": {
           Enums: {
-            "deworming_kind": ["internal", "external", "both"],"document_kind": ["vaccine_card", "prescription", "lab_result", "invoice", "other"],"food_type": ["dry", "wet", "raw", "homemade", "seeds", "live", "other"],"household_role": ["admin", "editor", "viewer"],"med_log_status": ["given", "skipped"],"med_schedule": ["interval", "as_needed", "once"],"pet_sex": ["male", "female", "unknown"],"pet_species": ["dog", "cat", "bird", "reptile", "rodent", "rabbit", "fish", "other"]
+            "deworming_kind": ["internal", "external", "both"],"document_kind": ["vaccine_card", "prescription", "lab_result", "invoice", "other"],"food_type": ["dry", "wet", "raw", "homemade", "seeds", "live", "other"],"household_role": ["admin", "editor", "viewer"],"med_log_status": ["given", "skipped"],"med_schedule": ["interval", "as_needed", "once"],"pet_sex": ["male", "female", "unknown"],"pet_species": ["dog", "cat", "bird", "reptile", "rodent", "rabbit", "fish", "other"],"reminder_kind": ["vaccine", "deworming", "medication", "vet_appointment", "food_restock", "grooming", "custom"]
           }
         }
 } as const
