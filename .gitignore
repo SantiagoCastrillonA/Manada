@@ -1,0 +1,20 @@
+node_modules
+dist
+dist-ssr
+*.local
+.env*
+!.env.example
+coverage
+.vite
+dev-dist
+*.tsbuildinfo
+.DS_Store
+Thumbs.db
+.idea
+.vscode/*
+!.vscode/extensions.json
+npm-debug.log*
+
+# Supabase CLI local state (contains secrets)
+supabase/.temp/
+supabase/.branches/
