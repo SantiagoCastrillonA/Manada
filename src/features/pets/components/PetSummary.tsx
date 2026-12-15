@@ -2,6 +2,7 @@ import {
   Archive,
   ArchiveRestore,
   Cake,
+  CalendarDays,
   CircleHelp,
   Palette,
   Pencil,
@@ -12,6 +13,8 @@ import {
   Mars,
   type LucideIcon,
 } from 'lucide-react'
+import { format, parseISO } from 'date-fns'
+import { es } from 'date-fns/locale'
 import { Link } from 'react-router-dom'
 import { toast } from 'sonner'
 import { Button } from '@/components/ui/button'
@@ -98,6 +101,15 @@ export function PetSummary({ pet, canEdit }: { pet: Pet; canEdit: boolean }) {
           value={t.sex[pet.sex]}
         />
         <Fact Icon={Cake} label={t.detail.age} value={ageText(pet)} />
+        <Fact
+          Icon={CalendarDays}
+          label={t.fields.birthDate}
+          value={
+            pet.birth_date
+              ? format(parseISO(pet.birth_date), "d 'de' MMMM 'de' yyyy", { locale: es })
+              : null
+          }
+        />
         <Fact Icon={Palette} label={t.fields.color} value={pet.color} />
         <Fact Icon={ScanLine} label={t.fields.microchip} value={pet.microchip} />
         <Fact Icon={Scissors} label={t.fields.sterilized} value={sterilized} />

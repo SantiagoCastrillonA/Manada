@@ -10,6 +10,7 @@ export const petStrings = {
   archivedBadge: 'Archivada',
   loadError: 'No pudimos cargar las mascotas. Inténtalo de nuevo.',
   backToList: 'Volver a mis mascotas',
+  backShort: 'Mis mascotas',
   notFound: { title: 'Mascota no encontrada', body: 'No existe o no tienes acceso a ella.' },
   species: {
     dog: 'Perro',

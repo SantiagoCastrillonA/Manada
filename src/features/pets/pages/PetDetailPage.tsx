@@ -1,6 +1,7 @@
 import { useEffect, useRef, type KeyboardEvent } from 'react'
 import { Link, Navigate, useParams } from 'react-router-dom'
 import { usePet } from '../api'
+import { BackLink } from '../components/BackLink'
 import { PetAvatar } from '../components/PetAvatar'
 import { PetHero, PetSummary } from '../components/PetSummary'
 import { speciesLabel } from '../species'
@@ -27,9 +28,7 @@ export function PetDetailPage() {
   const current = TABS.find((x) => x.slug === tab)
   return (
     <div className="space-y-4">
-      <Link to="/" className="inline-flex min-h-11 items-center text-sm text-primary underline">
-        {t.backToList}
-      </Link>
+      <BackLink />
       {current ? (
         <header className="flex items-center gap-4">
           <PetAvatar pet={pet.data} className="size-20 text-4xl" />
