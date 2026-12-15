@@ -10,7 +10,10 @@ import { ActiveHouseholdProvider } from '@/features/households/active-household'
 import { RequireHousehold } from '@/features/households/components/RouteGuards'
 import { HouseholdPage } from '@/features/households/pages/HouseholdPage'
 import { JoinPage } from '@/features/households/pages/JoinPage'
-import { HomePage } from '@/features/home/HomePage'
+import { PetDetailPage } from '@/features/pets/pages/PetDetailPage'
+import { PetEditPage } from '@/features/pets/pages/PetEditPage'
+import { PetNewPage } from '@/features/pets/pages/PetNewPage'
+import { PetsPage } from '@/features/pets/pages/PetsPage'
 
 export const router = createBrowserRouter([
   {
@@ -31,7 +34,10 @@ export const router = createBrowserRouter([
           {
             element: <RequireHousehold />,
             children: [
-              { index: true, path: '/', element: <HomePage /> },
+              { index: true, path: '/', element: <PetsPage /> },
+              { path: '/mascotas/nueva', element: <PetNewPage /> },
+              { path: '/mascotas/:petId/editar', element: <PetEditPage /> },
+              { path: '/mascotas/:petId/:tab?', element: <PetDetailPage /> },
               { path: '/hogar', element: <HouseholdPage /> },
             ],
           },

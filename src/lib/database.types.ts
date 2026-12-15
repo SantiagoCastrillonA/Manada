@@ -23,7 +23,103 @@ export type Database = {
           }
         },"public": {
           Tables: {
-            "household_invites": {
+            "dewormings": {
+                  Row: {
+                    "applied_on": string,"created_at": string,"created_by": string,"id": string,"kind": Database["public"]['Enums']["deworming_kind"],"next_due_on": string | null,"notes": string | null,"pet_id": string,"product": string,"updated_at": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "applied_on": string,"created_at"?: string,"created_by"?: string,"id"?: string,"kind": Database["public"]['Enums']["deworming_kind"],"next_due_on"?: string | null,"notes"?: string | null,"pet_id": string,"product": string,"updated_at"?: string
+                  }
+                  Update: {
+                    "applied_on"?: string,"created_at"?: string,"created_by"?: string,"id"?: string,"kind"?: Database["public"]['Enums']["deworming_kind"],"next_due_on"?: string | null,"notes"?: string | null,"pet_id"?: string,"product"?: string,"updated_at"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "dewormings_created_by_fkey"
+      columns: ["created_by"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "dewormings_pet_id_fkey"
+      columns: ["pet_id"]
+isOneToOne: false
+      referencedRelation: "pets"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"diets": {
+                  Row: {
+                    "amount_unit": string | null,"brand": string | null,"created_at": string,"created_by": string,"daily_amount": number | null,"ended_on": string | null,"food_name": string,"food_type": Database["public"]['Enums']["food_type"],"id": string,"meals_per_day": number | null,"notes": string | null,"package_size": number | null,"package_unit": string | null,"pet_id": string,"started_on": string,"updated_at": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "amount_unit"?: string | null,"brand"?: string | null,"created_at"?: string,"created_by"?: string,"daily_amount"?: number | null,"ended_on"?: string | null,"food_name": string,"food_type": Database["public"]['Enums']["food_type"],"id"?: string,"meals_per_day"?: number | null,"notes"?: string | null,"package_size"?: number | null,"package_unit"?: string | null,"pet_id": string,"started_on": string,"updated_at"?: string
+                  }
+                  Update: {
+                    "amount_unit"?: string | null,"brand"?: string | null,"created_at"?: string,"created_by"?: string,"daily_amount"?: number | null,"ended_on"?: string | null,"food_name"?: string,"food_type"?: Database["public"]['Enums']["food_type"],"id"?: string,"meals_per_day"?: number | null,"notes"?: string | null,"package_size"?: number | null,"package_unit"?: string | null,"pet_id"?: string,"started_on"?: string,"updated_at"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "diets_created_by_fkey"
+      columns: ["created_by"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "diets_pet_id_fkey"
+      columns: ["pet_id"]
+isOneToOne: false
+      referencedRelation: "pets"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"documents": {
+                  Row: {
+                    "created_at": string,"created_by": string,"id": string,"kind": Database["public"]['Enums']["document_kind"],"mime_type": string,"pet_id": string,"size_bytes": number,"storage_path": string,"taken_on": string | null,"title": string | null,"updated_at": string,"uploaded_by": string,"vaccination_id": string | null,"vet_visit_id": string | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "created_at"?: string,"created_by"?: string,"id"?: string,"kind": Database["public"]['Enums']["document_kind"],"mime_type": string,"pet_id": string,"size_bytes": number,"storage_path": string,"taken_on"?: string | null,"title"?: string | null,"updated_at"?: string,"uploaded_by"?: string,"vaccination_id"?: string | null,"vet_visit_id"?: string | null
+                  }
+                  Update: {
+                    "created_at"?: string,"created_by"?: string,"id"?: string,"kind"?: Database["public"]['Enums']["document_kind"],"mime_type"?: string,"pet_id"?: string,"size_bytes"?: number,"storage_path"?: string,"taken_on"?: string | null,"title"?: string | null,"updated_at"?: string,"uploaded_by"?: string,"vaccination_id"?: string | null,"vet_visit_id"?: string | null
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "documents_created_by_fkey"
+      columns: ["created_by"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "documents_pet_id_fkey"
+      columns: ["pet_id"]
+isOneToOne: false
+      referencedRelation: "pets"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "documents_uploaded_by_fkey"
+      columns: ["uploaded_by"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "documents_vaccination_id_fkey"
+      columns: ["vaccination_id"]
+isOneToOne: false
+      referencedRelation: "vaccinations"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "documents_vet_visit_id_fkey"
+      columns: ["vet_visit_id"]
+isOneToOne: false
+      referencedRelation: "vet_visits"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"household_invites": {
                   Row: {
                     "code": string,"created_at": string,"created_by": string,"expires_at": string,"household_id": string,"id": string,"max_uses": number,"revoked_at": string | null,"role": Database["public"]['Enums']["household_role"],"uses": number
                   }
@@ -95,6 +191,96 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"medication_logs": {
+                  Row: {
+                    "created_at": string,"created_by": string,"given_at": string,"given_by": string,"id": string,"medication_id": string,"notes": string | null,"pet_id": string,"reminder_id": string | null,"status": Database["public"]['Enums']["med_log_status"],"updated_at": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "created_at"?: string,"created_by"?: string,"given_at"?: string,"given_by"?: string,"id"?: string,"medication_id": string,"notes"?: string | null,"pet_id": string,"reminder_id"?: string | null,"status": Database["public"]['Enums']["med_log_status"],"updated_at"?: string
+                  }
+                  Update: {
+                    "created_at"?: string,"created_by"?: string,"given_at"?: string,"given_by"?: string,"id"?: string,"medication_id"?: string,"notes"?: string | null,"pet_id"?: string,"reminder_id"?: string | null,"status"?: Database["public"]['Enums']["med_log_status"],"updated_at"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "medication_logs_created_by_fkey"
+      columns: ["created_by"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "medication_logs_given_by_fkey"
+      columns: ["given_by"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "medication_logs_medication_id_fkey"
+      columns: ["medication_id"]
+isOneToOne: false
+      referencedRelation: "medications"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "medication_logs_pet_id_fkey"
+      columns: ["pet_id"]
+isOneToOne: false
+      referencedRelation: "pets"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"medications": {
+                  Row: {
+                    "active": boolean,"created_at": string,"created_by": string,"dose_amount": number | null,"dose_unit": string | null,"ends_at": string | null,"id": string,"instructions": string | null,"interval_hours": number | null,"name": string,"pet_id": string,"prescribed_by": string | null,"route": string | null,"schedule_type": Database["public"]['Enums']["med_schedule"],"starts_at": string,"updated_at": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "active"?: boolean,"created_at"?: string,"created_by"?: string,"dose_amount"?: number | null,"dose_unit"?: string | null,"ends_at"?: string | null,"id"?: string,"instructions"?: string | null,"interval_hours"?: number | null,"name": string,"pet_id": string,"prescribed_by"?: string | null,"route"?: string | null,"schedule_type": Database["public"]['Enums']["med_schedule"],"starts_at": string,"updated_at"?: string
+                  }
+                  Update: {
+                    "active"?: boolean,"created_at"?: string,"created_by"?: string,"dose_amount"?: number | null,"dose_unit"?: string | null,"ends_at"?: string | null,"id"?: string,"instructions"?: string | null,"interval_hours"?: number | null,"name"?: string,"pet_id"?: string,"prescribed_by"?: string | null,"route"?: string | null,"schedule_type"?: Database["public"]['Enums']["med_schedule"],"starts_at"?: string,"updated_at"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "medications_created_by_fkey"
+      columns: ["created_by"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "medications_pet_id_fkey"
+      columns: ["pet_id"]
+isOneToOne: false
+      referencedRelation: "pets"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"pets": {
+                  Row: {
+                    "archived_at": string | null,"birth_date": string | null,"birth_date_is_estimated": boolean | null,"breed": string | null,"color": string | null,"created_at": string,"created_by": string,"household_id": string,"id": string,"microchip": string | null,"name": string,"notes": string | null,"photo_path": string | null,"sex": Database["public"]['Enums']["pet_sex"],"species": Database["public"]['Enums']["pet_species"],"species_other": string | null,"sterilized": boolean | null,"updated_at": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "archived_at"?: string | null,"birth_date"?: string | null,"birth_date_is_estimated"?: boolean | null,"breed"?: string | null,"color"?: string | null,"created_at"?: string,"created_by"?: string,"household_id": string,"id"?: string,"microchip"?: string | null,"name": string,"notes"?: string | null,"photo_path"?: string | null,"sex"?: Database["public"]['Enums']["pet_sex"],"species": Database["public"]['Enums']["pet_species"],"species_other"?: string | null,"sterilized"?: boolean | null,"updated_at"?: string
+                  }
+                  Update: {
+                    "archived_at"?: string | null,"birth_date"?: string | null,"birth_date_is_estimated"?: boolean | null,"breed"?: string | null,"color"?: string | null,"created_at"?: string,"created_by"?: string,"household_id"?: string,"id"?: string,"microchip"?: string | null,"name"?: string,"notes"?: string | null,"photo_path"?: string | null,"sex"?: Database["public"]['Enums']["pet_sex"],"species"?: Database["public"]['Enums']["pet_species"],"species_other"?: string | null,"sterilized"?: boolean | null,"updated_at"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "pets_created_by_fkey"
+      columns: ["created_by"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "pets_household_id_fkey"
+      columns: ["household_id"]
+isOneToOne: false
+      referencedRelation: "households"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"profiles": {
                   Row: {
                     "avatar_path": string | null,"created_at": string,"display_name": string,"id": string,"updated_at": string
@@ -109,6 +295,84 @@ isOneToOne: false
                   Relationships: [
                     
                   ]
+                },"vaccinations": {
+                  Row: {
+                    "applied_on": string,"batch_number": string | null,"clinic": string | null,"created_at": string,"created_by": string,"id": string,"next_due_on": string | null,"notes": string | null,"pet_id": string,"updated_at": string,"vaccine_name": string,"vet_name": string | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "applied_on": string,"batch_number"?: string | null,"clinic"?: string | null,"created_at"?: string,"created_by"?: string,"id"?: string,"next_due_on"?: string | null,"notes"?: string | null,"pet_id": string,"updated_at"?: string,"vaccine_name": string,"vet_name"?: string | null
+                  }
+                  Update: {
+                    "applied_on"?: string,"batch_number"?: string | null,"clinic"?: string | null,"created_at"?: string,"created_by"?: string,"id"?: string,"next_due_on"?: string | null,"notes"?: string | null,"pet_id"?: string,"updated_at"?: string,"vaccine_name"?: string,"vet_name"?: string | null
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "vaccinations_created_by_fkey"
+      columns: ["created_by"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "vaccinations_pet_id_fkey"
+      columns: ["pet_id"]
+isOneToOne: false
+      referencedRelation: "pets"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"vet_visits": {
+                  Row: {
+                    "clinic": string | null,"created_at": string,"created_by": string,"diagnosis": string | null,"id": string,"next_visit_on": string | null,"notes": string | null,"pet_id": string,"reason": string,"treatment": string | null,"updated_at": string,"vet_name": string | null,"visited_on": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "clinic"?: string | null,"created_at"?: string,"created_by"?: string,"diagnosis"?: string | null,"id"?: string,"next_visit_on"?: string | null,"notes"?: string | null,"pet_id": string,"reason": string,"treatment"?: string | null,"updated_at"?: string,"vet_name"?: string | null,"visited_on": string
+                  }
+                  Update: {
+                    "clinic"?: string | null,"created_at"?: string,"created_by"?: string,"diagnosis"?: string | null,"id"?: string,"next_visit_on"?: string | null,"notes"?: string | null,"pet_id"?: string,"reason"?: string,"treatment"?: string | null,"updated_at"?: string,"vet_name"?: string | null,"visited_on"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "vet_visits_created_by_fkey"
+      columns: ["created_by"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "vet_visits_pet_id_fkey"
+      columns: ["pet_id"]
+isOneToOne: false
+      referencedRelation: "pets"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"weight_logs": {
+                  Row: {
+                    "created_at": string,"created_by": string,"id": string,"measured_on": string,"notes": string | null,"pet_id": string,"updated_at": string,"weight_kg": number
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "created_at"?: string,"created_by"?: string,"id"?: string,"measured_on": string,"notes"?: string | null,"pet_id": string,"updated_at"?: string,"weight_kg": number
+                  }
+                  Update: {
+                    "created_at"?: string,"created_by"?: string,"id"?: string,"measured_on"?: string,"notes"?: string | null,"pet_id"?: string,"updated_at"?: string,"weight_kg"?: number
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "weight_logs_created_by_fkey"
+      columns: ["created_by"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "weight_logs_pet_id_fkey"
+      columns: ["pet_id"]
+isOneToOne: false
+      referencedRelation: "pets"
+      referencedColumns: ["id"]
+    }
+                  ]
                 }
           }
           Views: {
@@ -117,6 +381,12 @@ isOneToOne: false
           Functions: {
             "accept_invite":
 { Args: { "p_code": string }; Returns: string
+                           },
+"can_access_pet":
+{ Args: { "p_pet_id": string }; Returns: boolean
+                           },
+"can_edit_pet":
+{ Args: { "p_pet_id": string }; Returns: boolean
                            },
 "generate_invite_code":
 { Args: Record<PropertyKey, never>; Returns: string
@@ -127,12 +397,15 @@ isOneToOne: false
 "is_household_member":
 { Args: { "p_household_id": string }; Returns: boolean
                            },
+"pet_id_from_path":
+{ Args: { "p_name": string }; Returns: string
+                           },
 "shares_household_with":
 { Args: { "p_user_id": string }; Returns: boolean
                            }
           }
           Enums: {
-            "household_role": "admin"|"editor"|"viewer"
+            "deworming_kind": "internal"|"external"|"both","document_kind": "vaccine_card"|"prescription"|"lab_result"|"invoice"|"other","food_type": "dry"|"wet"|"raw"|"homemade"|"seeds"|"live"|"other","household_role": "admin"|"editor"|"viewer","med_log_status": "given"|"skipped","med_schedule": "interval"|"as_needed"|"once","pet_sex": "male"|"female"|"unknown","pet_species": "dog"|"cat"|"bird"|"reptile"|"rodent"|"rabbit"|"fish"|"other"
           }
           CompositeTypes: {
             [_ in never]: never
@@ -252,7 +525,7 @@ export const Constants = {
           }
         },"public": {
           Enums: {
-            "household_role": ["admin", "editor", "viewer"]
+            "deworming_kind": ["internal", "external", "both"],"document_kind": ["vaccine_card", "prescription", "lab_result", "invoice", "other"],"food_type": ["dry", "wet", "raw", "homemade", "seeds", "live", "other"],"household_role": ["admin", "editor", "viewer"],"med_log_status": ["given", "skipped"],"med_schedule": ["interval", "as_needed", "once"],"pet_sex": ["male", "female", "unknown"],"pet_species": ["dog", "cat", "bird", "reptile", "rodent", "rabbit", "fish", "other"]
           }
         }
 } as const
