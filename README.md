@@ -45,7 +45,7 @@ src/sw.ts                 service worker
 supabase/migrations/      migraciones SQL
 supabase/functions/       Edge Functions (send-reminders)
 supabase/tests/           tests de BD
-public/_redirects         fallback SPA
+wrangler.jsonc             deploy en Cloudflare Workers (fallback SPA incluido)
 ```
 
 ## Crear el proyecto Supabase de producción
@@ -90,7 +90,7 @@ Todo **[MANUAL]**, en el dashboard de Cloudflare:
    - `VITE_SUPABASE_URL`
    - `VITE_SUPABASE_ANON_KEY`
    - `VITE_VAPID_PUBLIC_KEY`
-6. El fallback SPA ya está resuelto con `public/_redirects` (`/* /index.html 200`).
+6. El fallback SPA lo resuelve `wrangler.jsonc` (`not_found_handling: single-page-application`). No uses `public/_redirects`: Workers lo rechaza.
 7. Tras el primer deploy, copia la URL a *Site URL* y *Redirect URLs* de Supabase.
 
 Usa solo la clave `anon` en el frontend; nunca `service_role`.
