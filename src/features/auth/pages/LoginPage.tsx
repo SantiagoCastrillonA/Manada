@@ -18,7 +18,7 @@ export function LoginPage() {
 
   // Navigation happens in RedirectIfAuth once the session arrives.
   return (
-    <AuthCard title={t.login.title} description={t.login.description}>
+    <AuthCard brand title={t.login.title} description={t.login.description}>
       <form onSubmit={handleSubmit((v) => signIn.mutate(v))} noValidate className="space-y-4">
         <FormField
           id="email"

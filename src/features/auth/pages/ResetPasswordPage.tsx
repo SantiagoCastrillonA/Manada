@@ -31,7 +31,7 @@ export function ResetPasswordPage() {
   // The recovery link signs the user in and emits PASSWORD_RECOVERY; an ordinary session must not reach this form.
   if (!session || event !== 'PASSWORD_RECOVERY') {
     return (
-      <AuthCard title={t.reset.title}>
+      <AuthCard brand title={t.reset.title}>
         <p role="alert" className="text-sm text-destructive">
           {t.reset.invalidLink}
         </p>
@@ -43,7 +43,7 @@ export function ResetPasswordPage() {
   }
 
   return (
-    <AuthCard title={t.reset.title} description={t.reset.description}>
+    <AuthCard brand title={t.reset.title} description={t.reset.description}>
       <form
         onSubmit={handleSubmit((v) =>
           update.mutate(v.password, {

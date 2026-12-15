@@ -15,8 +15,7 @@ import { Label } from '@/components/ui/label'
 import { FormError } from '@/features/auth/components/AuthCard'
 import { dueState, formatDateOnly, recordStrings as t } from './records'
 
-const textareaClass =
-  'min-h-24 w-full rounded-md border border-input bg-background px-3 py-2 text-base shadow-xs outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 md:text-sm'
+const textareaClass = 'min-h-24 w-full neu-field px-4 py-2 text-base outline-none md:text-sm'
 
 export function NotesField({
   label = t.notes,
@@ -76,7 +75,7 @@ export function RecordForm({
       onSubmit={onSubmit}
       noValidate
       aria-label={title}
-      className="space-y-4 rounded-lg border p-4"
+      className="space-y-4 rounded-3xl neu-raised p-5"
     >
       <h2 className="text-lg font-semibold">{title}</h2>
       {children}
@@ -173,7 +172,7 @@ export function RecordTab<T extends { id: string }>({
       {editing !== undefined && renderForm(editing ?? undefined, close)}
       {before}
       {items.length === 0 ? (
-        <div className="rounded-lg border border-dashed p-8 text-center">
+        <div className="rounded-3xl neu-inset p-8 text-center">
           <Icon className="mx-auto mb-2 size-10 text-muted-foreground" aria-hidden="true" />
           <p className="font-medium">{emptyTitle}</p>
           <p className="mt-1 text-sm text-muted-foreground">{emptyBody}</p>
@@ -181,7 +180,7 @@ export function RecordTab<T extends { id: string }>({
       ) : (
         <ul className="space-y-3">
           {items.map((item) => (
-            <li key={item.id} className="rounded-lg border p-4">
+            <li key={item.id} className="rounded-3xl neu-raised-sm p-4">
               {renderItem(
                 item,
                 canEdit && (

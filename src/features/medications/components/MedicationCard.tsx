@@ -53,7 +53,7 @@ export function MedicationCard({ med, logs, petId, tz, canEdit, finished, userId
   const onError = (e: Error) => toast.error(e.message)
 
   return (
-    <li className="space-y-3 rounded-lg border p-4">
+    <li className="space-y-3 rounded-3xl neu-raised-sm p-5">
       <div>
         <h3 className="text-lg font-semibold">{med.name}</h3>
         <p className="text-sm text-muted-foreground">{details.join(' · ')}</p>
@@ -150,7 +150,7 @@ export function MedicationCard({ med, logs, petId, tz, canEdit, finished, userId
       )}
 
       {showHistory && (
-        <ul className="divide-y rounded-md border" aria-label={t.dose.history}>
+        <ul className="divide-y rounded-2xl neu-inset" aria-label={t.dose.history}>
           {logs.map((l) => (
             <li key={l.id} className="flex items-center justify-between gap-2 px-3 py-2">
               <div className="min-w-0 text-sm">
@@ -245,7 +245,7 @@ function DoseForm({
   }
 
   return (
-    <form onSubmit={submit} noValidate className="space-y-3 rounded-md border p-3">
+    <form onSubmit={submit} noValidate className="space-y-3 rounded-2xl neu-inset p-3">
       <div className="space-y-2">
         <Label htmlFor={`${id}-status`}>{t.dose.status}</Label>
         <NativeSelect

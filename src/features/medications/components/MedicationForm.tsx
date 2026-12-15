@@ -12,8 +12,7 @@ import { toInputValue } from '../datetime'
 import { SCHEDULES, medSchema, type MedValues } from '../schemas'
 import { medStrings as t } from '../strings'
 
-const textareaClass =
-  'min-h-24 w-full rounded-md border border-input bg-background px-3 py-2 text-base shadow-xs outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 md:text-sm'
+const textareaClass = 'min-h-24 w-full neu-field px-4 py-2 text-base outline-none md:text-sm'
 
 function toFormValues(m: Medication, tz: string): MedValues {
   return {
@@ -78,7 +77,7 @@ export function MedicationForm({
       })}
       noValidate
       aria-label={medication ? t.form.editTitle : t.form.newTitle}
-      className="space-y-4 rounded-lg border p-4"
+      className="space-y-4 rounded-3xl neu-raised p-5"
     >
       <h2 className="text-lg font-semibold">{medication ? t.form.editTitle : t.form.newTitle}</h2>
       <FormField id="med-name" label={t.fields.name} error={errors.name} {...register('name')} />

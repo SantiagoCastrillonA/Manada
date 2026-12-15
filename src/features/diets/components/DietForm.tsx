@@ -13,8 +13,7 @@ import type { Diet } from '../api'
 import { FOOD_TYPES, dietSchema, type DietValues } from '../schemas'
 import { dietStrings as t } from '../strings'
 
-const textareaClass =
-  'min-h-24 w-full rounded-md border border-input bg-background px-3 py-2 text-base shadow-xs outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 md:text-sm'
+const textareaClass = 'min-h-24 w-full neu-field px-4 py-2 text-base outline-none md:text-sm'
 
 const str = (v: string | number | null) => (v === null ? '' : String(v))
 
@@ -82,7 +81,7 @@ export function DietForm({
       })}
       noValidate
       aria-label={diet ? t.form.editTitle : t.form.newTitle}
-      className="space-y-4 rounded-lg border p-4"
+      className="space-y-4 rounded-3xl neu-raised p-5"
     >
       <h2 className="text-lg font-semibold">{diet ? t.form.editTitle : t.form.newTitle}</h2>
       <FormField
@@ -154,7 +153,7 @@ export function DietForm({
         <textarea id="diet-notes" className={textareaClass} {...register('notes')} />
       </div>
       {!diet && current && /^\d{4}-\d{2}-\d{2}$/.test(startedOn) && (
-        <p role="note" className="rounded-md bg-muted p-3 text-sm">
+        <p role="note" className="rounded-2xl neu-inset p-3 text-sm">
           {t.form.closesCurrent(
             current.food_name,
             format(parseISO(startedOn), "d 'de' MMMM yyyy", { locale: es }),

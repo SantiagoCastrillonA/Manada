@@ -39,7 +39,7 @@ export function DietCard({
   ].filter(Boolean)
 
   return (
-    <li className="space-y-3 rounded-lg border p-4">
+    <li className="space-y-3 rounded-3xl neu-raised-sm p-5">
       <div>
         <h3 className="text-lg font-semibold">{diet.food_name}</h3>
         <p className="text-sm text-muted-foreground">{details.join(' · ')}</p>

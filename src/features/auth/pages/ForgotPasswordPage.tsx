@@ -18,7 +18,7 @@ export function ForgotPasswordPage() {
 
   if (reset.isSuccess) {
     return (
-      <AuthCard title={t.forgot.sentTitle} description={t.forgot.sentBody}>
+      <AuthCard brand title={t.forgot.sentTitle} description={t.forgot.sentBody}>
         <Button asChild className="w-full">
           <Link to="/login">{t.forgot.back}</Link>
         </Button>
@@ -27,7 +27,7 @@ export function ForgotPasswordPage() {
   }
 
   return (
-    <AuthCard title={t.forgot.title} description={t.forgot.description}>
+    <AuthCard brand title={t.forgot.title} description={t.forgot.description}>
       <form onSubmit={handleSubmit((v) => reset.mutate(v.email))} noValidate className="space-y-4">
         <FormField
           id="email"

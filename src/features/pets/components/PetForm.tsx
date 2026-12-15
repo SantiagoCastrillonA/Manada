@@ -16,8 +16,7 @@ import { emptyPet, petSchema, type PetValues } from '../schemas'
 import { SPECIES } from '../species'
 import { petStrings as t } from '../strings'
 
-const textareaClass =
-  'min-h-24 w-full rounded-md border border-input bg-background px-3 py-2 text-base shadow-xs outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 md:text-sm'
+const textareaClass = 'min-h-24 w-full neu-field px-4 py-2 text-base outline-none md:text-sm'
 
 function toFormValues(p: Pet): PetValues {
   return {
@@ -99,7 +98,7 @@ export function PetForm({
       <div className="space-y-2">
         <Label htmlFor="photo">{t.fields.photo}</Label>
         <div className="flex items-center gap-4">
-          <div className="flex size-16 shrink-0 items-center justify-center overflow-hidden rounded-full bg-muted text-3xl">
+          <div className="flex size-16 shrink-0 items-center justify-center overflow-hidden rounded-full neu-inset text-3xl">
             {preview ? <img src={preview} alt="" className="size-full object-cover" /> : '🐾'}
           </div>
           {/* No `capture`: it would force the camera and hide the gallery on mobile. */}
@@ -108,7 +107,7 @@ export function PetForm({
             type="file"
             accept="image/*"
             aria-describedby={photoError ? 'photo-error' : undefined}
-            className="min-h-11 w-full min-w-0 text-sm file:mr-3 file:min-h-11 file:rounded-md file:border file:bg-background file:px-3 file:text-sm"
+            className="min-h-11 w-full min-w-0 text-sm file:mr-3 file:min-h-11 file:neu-control file:rounded-xl file:px-3 file:text-sm"
             onChange={(e) => {
               const file = e.target.files?.[0] ?? null
               if (file && !file.type.startsWith('image/')) {
@@ -171,7 +170,7 @@ export function PetForm({
       />
       {hasBirthDate && (
         <label className="flex min-h-11 items-center gap-3">
-          <input type="checkbox" className="size-5" {...register('birth_date_is_estimated')} />
+          <input type="checkbox" className="size-6" {...register('birth_date_is_estimated')} />
           <span className="text-sm">{t.fields.birthDateIsEstimated}</span>
         </label>
       )}

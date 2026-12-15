@@ -86,7 +86,7 @@ export function DocumentUploadForm({
       onSubmit={handleSubmit(onSubmit)}
       noValidate
       aria-label={t.upload.title}
-      className="space-y-4 rounded-lg border p-4"
+      className="space-y-4 rounded-3xl neu-raised p-5"
     >
       <h2 className="text-lg font-semibold">{t.upload.title}</h2>
       <div className="space-y-2">
@@ -99,7 +99,7 @@ export function DocumentUploadForm({
           capture="environment"
           aria-invalid={fileError ? true : undefined}
           aria-describedby={fileError ? 'doc-file-error' : undefined}
-          className="min-h-11 w-full min-w-0 text-sm file:mr-3 file:min-h-11 file:rounded-md file:border file:bg-background file:px-3 file:text-sm"
+          className="min-h-11 w-full min-w-0 text-sm file:mr-3 file:min-h-11 file:neu-control file:rounded-xl file:px-3 file:text-sm"
           onChange={(e) => {
             setFile(e.target.files?.[0] ?? null)
             setFileError(undefined)

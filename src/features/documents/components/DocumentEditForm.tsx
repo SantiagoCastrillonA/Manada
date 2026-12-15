@@ -49,7 +49,7 @@ export function DocumentEditForm({ doc, onDone }: { doc: PetDocument; onDone: ()
       })}
       noValidate
       aria-label={t.detail.title}
-      className="space-y-4 rounded-lg border p-4"
+      className="space-y-4 rounded-3xl neu-raised p-5"
     >
       <h2 className="text-lg font-semibold">{t.detail.title}</h2>
       <div className="space-y-2">

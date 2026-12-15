@@ -48,7 +48,7 @@ function HouseholdSections() {
         <label className="flex min-h-11 items-center gap-3">
           <input
             type="checkbox"
-            className="size-5"
+            className="size-6"
             checked={household.notificationsEnabled}
             disabled={updateMember.isPending}
             onChange={(e) =>

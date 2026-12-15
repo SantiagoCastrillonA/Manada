@@ -98,7 +98,7 @@ function PetTabs({ petId, active }: { petId: string; active?: string }) {
       role="tablist"
       aria-label={t.tabs.label}
       onKeyDown={onKeyDown}
-      className="-mx-4 flex gap-1 overflow-x-auto border-b px-4"
+      className="-mx-4 flex gap-2 overflow-x-auto px-4 py-3"
     >
       {items.map(({ slug, label, Icon }) => {
         const isActive = slug === selected
@@ -111,7 +111,7 @@ function PetTabs({ petId, active }: { petId: string; active?: string }) {
             aria-controls="pet-tabpanel"
             tabIndex={isActive ? 0 : -1}
             to={slug === 'resumen' ? `/mascotas/${petId}` : `/mascotas/${petId}/${slug}`}
-            className={`inline-flex min-h-11 shrink-0 items-center gap-2 border-b-2 px-3 text-sm whitespace-nowrap outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50 ${isActive ? 'border-primary font-semibold text-foreground' : 'border-transparent text-muted-foreground'}`}
+            className={`inline-flex min-h-11 shrink-0 items-center gap-2 rounded-2xl border border-[var(--neu-edge)] px-4 text-sm whitespace-nowrap transition-shadow duration-200 ${isActive ? 'neu-pressed font-bold text-ring' : 'neu-raised-sm font-medium text-muted-foreground'}`}
           >
             <Icon className="size-5 shrink-0" aria-hidden="true" />
             {label}

@@ -30,8 +30,7 @@ function Tile({
   ) : url.data ? (
     <img src={url.data} alt="" loading="lazy" className="size-full object-cover" />
   ) : null
-  const frame =
-    'block aspect-square w-full overflow-hidden rounded-md border bg-muted outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50'
+  const frame = 'block aspect-square w-full overflow-hidden rounded-2xl neu-raised-sm outline-none'
   return (
     <li className="space-y-1">
       {isPdf(doc) ? (

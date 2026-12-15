@@ -12,11 +12,11 @@ export function PetCard({ pet }: { pet: Pet }) {
   return (
     <Link
       to={`/mascotas/${pet.id}`}
-      className="flex min-h-11 items-center gap-4 rounded-xl border bg-card p-4 text-card-foreground shadow-xs outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50"
+      className="flex min-h-11 items-center gap-4 rounded-3xl neu-raised-sm p-4 text-card-foreground outline-none hover:-translate-y-0.5 hover:shadow-[var(--shadow-raised)] active:translate-y-0 active:shadow-[var(--shadow-pressed)]"
     >
       <PetAvatar pet={pet} />
       <div className="min-w-0 flex-1">
-        <p className="truncate text-lg font-semibold">{pet.name}</p>
+        <p className="truncate text-lg font-bold">{pet.name}</p>
         <p className="truncate text-sm text-muted-foreground">{detail}</p>
         {pet.birth_date && (
           <p className="text-sm text-muted-foreground">

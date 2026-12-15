@@ -25,7 +25,7 @@ export function PetsPage() {
   return (
     <div className="space-y-4">
       <div className="flex items-center gap-3">
-        <h1 className="min-w-0 flex-1 truncate text-2xl font-semibold">
+        <h1 className="min-w-0 flex-1 truncate text-2xl font-bold tracking-tight">
           {name ? `¡Hola, ${name}!` : '¡Hola!'}
         </h1>
         {canEdit && (
@@ -38,7 +38,7 @@ export function PetsPage() {
         )}
       </div>
 
-      <h2 className="text-lg font-medium">{t.title}</h2>
+      <h2 className="text-lg font-semibold text-muted-foreground">{t.title}</h2>
       {pets.isPending ? (
         <p role="status" className="text-muted-foreground">
           {t.loading}
@@ -48,9 +48,9 @@ export function PetsPage() {
           {t.loadError}
         </p>
       ) : pets.data.length === 0 ? (
-        <div className="space-y-3 rounded-xl border border-dashed p-6 text-center">
-          <PawPrint className="mx-auto size-10 text-muted-foreground" aria-hidden="true" />
-          <p className="font-medium">{t.empty.title}</p>
+        <div className="space-y-3 rounded-3xl neu-inset p-8 text-center">
+          <PawPrint className="mx-auto size-16 text-ring/50" aria-hidden="true" />
+          <p className="text-lg font-bold">{t.empty.title}</p>
           <p className="text-sm text-muted-foreground">{t.empty.body}</p>
           {canEdit && (
             <Button asChild>
@@ -74,7 +74,7 @@ export function PetsPage() {
       <label className="flex min-h-11 items-center gap-3">
         <input
           type="checkbox"
-          className="size-5"
+          className="size-6"
           checked={showArchived}
           onChange={(e) => setShowArchived(e.target.checked)}
         />

@@ -18,7 +18,7 @@ export function RegisterPage() {
 
   if (signUp.isSuccess) {
     return (
-      <AuthCard title={t.register.checkEmailTitle} description={t.register.checkEmailBody}>
+      <AuthCard brand title={t.register.checkEmailTitle} description={t.register.checkEmailBody}>
         <Button asChild className="w-full">
           <Link to="/login">{t.register.backToLogin}</Link>
         </Button>
@@ -27,7 +27,7 @@ export function RegisterPage() {
   }
 
   return (
-    <AuthCard title={t.register.title} description={t.register.description}>
+    <AuthCard brand title={t.register.title} description={t.register.description}>
       <form onSubmit={handleSubmit((v) => signUp.mutate(v))} noValidate className="space-y-4">
         <FormField
           id="displayName"
