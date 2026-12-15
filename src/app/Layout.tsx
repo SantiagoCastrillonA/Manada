@@ -1,19 +1,30 @@
-import { Home, PawPrint } from 'lucide-react'
+import { CalendarClock, Home, PawPrint } from 'lucide-react'
 import { Link, Outlet, useLocation } from 'react-router-dom'
+import { useSession } from '@/features/auth/session'
 import { useActiveHousehold } from '@/features/households/active-household'
 import { HouseholdSwitcher } from '@/features/households/components/HouseholdSwitcher'
 import { householdStrings } from '@/features/households/strings'
+import { usePushLifecycle } from '@/features/push/use-push-lifecycle'
 
 export function Layout() {
   const { active } = useActiveHousehold()
   const { pathname } = useLocation()
+  const { session } = useSession()
+  usePushLifecycle(session?.user.id)
   // Bottom nav only on household screens (not join, onboarding, login, recovery).
   const inPets = pathname === '/' || pathname.startsWith('/mascotas')
   const inHome = pathname.startsWith('/hogar')
-  const showNav = !!active && (inPets || inHome)
+  const inUpcoming = pathname.startsWith('/proximos')
+  const showNav = !!active && (inPets || inHome || inUpcoming)
   const items = [
     { to: '/', label: householdStrings.nav.pets, Icon: PawPrint, current: inPets },
     { to: '/hogar', label: householdStrings.settingsLink, Icon: Home, current: inHome },
+    {
+      to: '/proximos',
+      label: householdStrings.nav.upcoming,
+      Icon: CalendarClock,
+      current: inUpcoming,
+    },
   ]
   return (
     <div

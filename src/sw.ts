@@ -5,6 +5,7 @@ import {
   precacheAndRoute,
 } from 'workbox-precaching'
 import { NavigationRoute, registerRoute } from 'workbox-routing'
+import { buildNotification, parsePushPayload, resolveClickTarget } from './lib/push-payload'
 
 declare const self: ServiceWorkerGlobalScope
 
@@ -26,3 +27,30 @@ cleanupOutdatedCaches()
 
 // SPA navigation fallback to the precached index.html
 registerRoute(new NavigationRoute(createHandlerBoundToURL('index.html')))
+
+// Web Push (payload built by supabase/functions/send-reminders).
+self.addEventListener('push', (event) => {
+  const { title, options } = buildNotification(parsePushPayload(event.data?.text()))
+  event.waitUntil(self.registration.showNotification(title, options))
+})
+
+// Actions only open the app with ?action=...: the SW has no Supabase session, the page runs the operation.
+self.addEventListener('notificationclick', (event) => {
+  event.notification.close()
+  const target = resolveClickTarget(event.notification.data, event.action, self.location.origin)
+  event.waitUntil(
+    (async () => {
+      const [client] = await self.clients.matchAll({ type: 'window', includeUncontrolled: true })
+      if (!client) {
+        await self.clients.openWindow(target)
+        return
+      }
+      await client.focus()
+      try {
+        await client.navigate(target)
+      } catch {
+        client.postMessage({ type: 'NAVIGATE', url: target })
+      }
+    })(),
+  )
+})

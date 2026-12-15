@@ -7,7 +7,7 @@ export const householdStrings = {
   switcher: 'Hogar activo',
   settingsLink: 'Mi hogar',
   appName: 'Manada',
-  nav: { label: 'Navegación principal', pets: 'Mascotas' },
+  nav: { label: 'Navegación principal', pets: 'Mascotas', upcoming: 'Próximos' },
   homeActive: 'Hogar activo:',
   onboarding: {
     title: 'Bienvenido a Manada',
@@ -32,6 +32,7 @@ export const householdStrings = {
   },
   notifications: {
     label: 'Recibir notificaciones de este hogar',
+    help: 'Controla los avisos de este hogar en todos tus dispositivos.',
   },
   members: {
     title: 'Miembros',

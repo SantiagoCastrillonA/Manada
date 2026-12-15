@@ -10,6 +10,8 @@ import { ActiveHouseholdProvider } from '@/features/households/active-household'
 import { RequireHousehold } from '@/features/households/components/RouteGuards'
 import { HouseholdPage } from '@/features/households/pages/HouseholdPage'
 import { JoinPage } from '@/features/households/pages/JoinPage'
+import { ReminderActionPage } from '@/features/reminders/pages/ReminderActionPage'
+import { UpcomingPage } from '@/features/reminders/pages/UpcomingPage'
 import { PetDetailPage } from '@/features/pets/pages/PetDetailPage'
 import { PetEditPage } from '@/features/pets/pages/PetEditPage'
 import { PetNewPage } from '@/features/pets/pages/PetNewPage'
@@ -39,6 +41,8 @@ export const router = createBrowserRouter([
               { path: '/mascotas/:petId/editar', element: <PetEditPage /> },
               { path: '/mascotas/:petId/:tab?', element: <PetDetailPage /> },
               { path: '/hogar', element: <HouseholdPage /> },
+              { path: '/proximos', element: <UpcomingPage /> },
+              { path: '/recordatorios/:reminderId', element: <ReminderActionPage /> },
             ],
           },
         ],

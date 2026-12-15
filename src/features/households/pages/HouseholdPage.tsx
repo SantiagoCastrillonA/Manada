@@ -2,6 +2,7 @@ import { LogOut } from 'lucide-react'
 import { useNavigate } from 'react-router-dom'
 import { toast } from 'sonner'
 import { Button } from '@/components/ui/button'
+import { PushCard } from '@/features/push/PushCard'
 import { useSession } from '@/features/auth/session'
 import { AuthCard } from '@/features/auth/components/AuthCard'
 import { useActiveHousehold } from '../active-household'
@@ -60,7 +61,10 @@ function HouseholdSections() {
           />
           {t.notifications.label}
         </label>
+        <p className="text-sm text-muted-foreground">{t.notifications.help}</p>
       </AuthCard>
+
+      <PushCard />
 
       <AuthCard title={t.members.title}>
         <MembersList householdId={household.id} isAdmin={isAdmin} />
