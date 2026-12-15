@@ -23,7 +23,79 @@ export type Database = {
           }
         },"public": {
           Tables: {
-            "profiles": {
+            "household_invites": {
+                  Row: {
+                    "code": string,"created_at": string,"created_by": string,"expires_at": string,"household_id": string,"id": string,"max_uses": number,"revoked_at": string | null,"role": Database["public"]['Enums']["household_role"],"uses": number
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "code"?: string,"created_at"?: string,"created_by"?: string,"expires_at"?: string,"household_id": string,"id"?: string,"max_uses"?: number,"revoked_at"?: string | null,"role"?: Database["public"]['Enums']["household_role"],"uses"?: number
+                  }
+                  Update: {
+                    "code"?: string,"created_at"?: string,"created_by"?: string,"expires_at"?: string,"household_id"?: string,"id"?: string,"max_uses"?: number,"revoked_at"?: string | null,"role"?: Database["public"]['Enums']["household_role"],"uses"?: number
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "household_invites_created_by_fkey"
+      columns: ["created_by"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "household_invites_household_id_fkey"
+      columns: ["household_id"]
+isOneToOne: false
+      referencedRelation: "households"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"household_members": {
+                  Row: {
+                    "household_id": string,"joined_at": string,"notifications_enabled": boolean,"role": Database["public"]['Enums']["household_role"],"user_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "household_id": string,"joined_at"?: string,"notifications_enabled"?: boolean,"role"?: Database["public"]['Enums']["household_role"],"user_id": string
+                  }
+                  Update: {
+                    "household_id"?: string,"joined_at"?: string,"notifications_enabled"?: boolean,"role"?: Database["public"]['Enums']["household_role"],"user_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "household_members_household_id_fkey"
+      columns: ["household_id"]
+isOneToOne: false
+      referencedRelation: "households"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "household_members_user_id_fkey"
+      columns: ["user_id"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"households": {
+                  Row: {
+                    "created_at": string,"created_by": string,"id": string,"name": string,"timezone": string,"updated_at": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "created_at"?: string,"created_by"?: string,"id"?: string,"name": string,"timezone"?: string,"updated_at"?: string
+                  }
+                  Update: {
+                    "created_at"?: string,"created_by"?: string,"id"?: string,"name"?: string,"timezone"?: string,"updated_at"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "households_created_by_fkey"
+      columns: ["created_by"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"profiles": {
                   Row: {
                     "avatar_path": string | null,"created_at": string,"display_name": string,"id": string,"updated_at": string
                   }
@@ -43,10 +115,24 @@ export type Database = {
             [_ in never]: never
           }
           Functions: {
-            [_ in never]: never
+            "accept_invite":
+{ Args: { "p_code": string }; Returns: string
+                           },
+"generate_invite_code":
+{ Args: Record<PropertyKey, never>; Returns: string
+                           },
+"household_role":
+{ Args: { "p_household_id": string }; Returns: Database["public"]['Enums']["household_role"]
+                           },
+"is_household_member":
+{ Args: { "p_household_id": string }; Returns: boolean
+                           },
+"shares_household_with":
+{ Args: { "p_user_id": string }; Returns: boolean
+                           }
           }
           Enums: {
-            [_ in never]: never
+            "household_role": "admin"|"editor"|"viewer"
           }
           CompositeTypes: {
             [_ in never]: never
@@ -166,7 +252,7 @@ export const Constants = {
           }
         },"public": {
           Enums: {
-            
+            "household_role": ["admin", "editor", "viewer"]
           }
         }
 } as const

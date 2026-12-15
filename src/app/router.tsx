@@ -6,6 +6,10 @@ import { ForgotPasswordPage } from '@/features/auth/pages/ForgotPasswordPage'
 import { LoginPage } from '@/features/auth/pages/LoginPage'
 import { RegisterPage } from '@/features/auth/pages/RegisterPage'
 import { ResetPasswordPage } from '@/features/auth/pages/ResetPasswordPage'
+import { ActiveHouseholdProvider } from '@/features/households/active-household'
+import { RequireHousehold } from '@/features/households/components/RouteGuards'
+import { HouseholdPage } from '@/features/households/pages/HouseholdPage'
+import { JoinPage } from '@/features/households/pages/JoinPage'
 import { HomePage } from '@/features/home/HomePage'
 
 export const router = createBrowserRouter([
@@ -13,11 +17,26 @@ export const router = createBrowserRouter([
     // AuthProvider lives inside the router so guards can use router hooks.
     element: (
       <AuthProvider>
-        <Layout />
+        <ActiveHouseholdProvider>
+          <Layout />
+        </ActiveHouseholdProvider>
       </AuthProvider>
     ),
     children: [
-      { element: <RequireAuth />, children: [{ index: true, path: '/', element: <HomePage /> }] },
+      {
+        element: <RequireAuth />,
+        children: [
+          // Joining must work for users who have no household yet.
+          { path: '/join/:code', element: <JoinPage /> },
+          {
+            element: <RequireHousehold />,
+            children: [
+              { index: true, path: '/', element: <HomePage /> },
+              { path: '/hogar', element: <HouseholdPage /> },
+            ],
+          },
+        ],
+      },
       {
         element: <RedirectIfAuth />,
         children: [
