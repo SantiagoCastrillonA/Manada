@@ -1,11 +1,8 @@
-import { Archive, ArchiveRestore, Pencil } from 'lucide-react'
 import { useEffect, useRef, type KeyboardEvent } from 'react'
 import { Link, Navigate, useParams } from 'react-router-dom'
-import { toast } from 'sonner'
-import { Button } from '@/components/ui/button'
-import { useArchivePet, usePet, useUnarchivePet, type Pet } from '../api'
-import { petAge } from '../age'
+import { usePet } from '../api'
 import { PetAvatar } from '../components/PetAvatar'
+import { PetHero, PetSummary } from '../components/PetSummary'
 import { speciesLabel } from '../species'
 import { petStrings as t } from '../strings'
 import { SUMMARY_ICON, SUMMARY_LABEL, TABS } from '../tabs'
@@ -33,19 +30,23 @@ export function PetDetailPage() {
       <Link to="/" className="inline-flex min-h-11 items-center text-sm text-primary underline">
         {t.backToList}
       </Link>
-      <header className="flex items-center gap-4">
-        <PetAvatar pet={pet.data} className="size-20 text-4xl" />
-        <div className="min-w-0">
-          <h1 className="truncate text-2xl font-semibold">{pet.data.name}</h1>
-          <p className="truncate text-sm text-muted-foreground">
-            {speciesLabel(pet.data.species, pet.data.species_other)}
-            {pet.data.breed && ` · ${pet.data.breed}`}
-          </p>
-          {pet.data.archived_at && (
-            <p className="text-sm font-medium text-muted-foreground">{t.archivedBadge}</p>
-          )}
-        </div>
-      </header>
+      {current ? (
+        <header className="flex items-center gap-4">
+          <PetAvatar pet={pet.data} className="size-20 text-4xl" />
+          <div className="min-w-0">
+            <h1 className="truncate text-2xl font-semibold">{pet.data.name}</h1>
+            <p className="truncate text-sm text-muted-foreground">
+              {speciesLabel(pet.data.species, pet.data.species_other)}
+              {pet.data.breed && ` · ${pet.data.breed}`}
+            </p>
+            {pet.data.archived_at && (
+              <p className="text-sm font-medium text-muted-foreground">{t.archivedBadge}</p>
+            )}
+          </div>
+        </header>
+      ) : (
+        <PetHero pet={pet.data} />
+      )}
 
       <PetTabs petId={pet.data.id} active={tab} />
       <div
@@ -58,7 +59,7 @@ export function PetDetailPage() {
         {current ? (
           <current.Component petId={pet.data.id} canEdit={canEdit} />
         ) : (
-          <Summary pet={pet.data} canEdit={canEdit} />
+          <PetSummary pet={pet.data} canEdit={canEdit} />
         )}
       </div>
     </div>
@@ -118,85 +119,6 @@ function PetTabs({ petId, active }: { petId: string; active?: string }) {
           </Link>
         )
       })}
-    </div>
-  )
-}
-
-function Summary({ pet, canEdit }: { pet: Pet; canEdit: boolean }) {
-  const archive = useArchivePet(pet.id)
-  const unarchive = useUnarchivePet(pet.id)
-  const sterilized =
-    pet.sterilized === null
-      ? t.sterilized.unknown
-      : pet.sterilized
-        ? t.sterilized.yes
-        : t.sterilized.no
-  const rows: [string, string | null][] = [
-    [t.fields.sex, t.sex[pet.sex]],
-    [
-      t.detail.age,
-      pet.birth_date
-        ? `${petAge(pet.birth_date)}${pet.birth_date_is_estimated ? ` (${t.detail.approx})` : ''}`
-        : null,
-    ],
-    [t.fields.color, pet.color],
-    [t.fields.microchip, pet.microchip],
-    [t.fields.sterilized, sterilized],
-    [t.fields.notes, pet.notes],
-  ]
-
-  return (
-    <div className="space-y-4">
-      <dl className="space-y-3">
-        {rows.map(([label, value]) => (
-          <div key={label}>
-            <dt className="text-sm text-muted-foreground">{label}</dt>
-            <dd className="whitespace-pre-wrap">{value ?? t.detail.noData}</dd>
-          </div>
-        ))}
-      </dl>
-      {canEdit && (
-        <div className="flex gap-3">
-          <Button asChild variant="outline" className="flex-1">
-            <Link to={`/mascotas/${pet.id}/editar`}>
-              <Pencil aria-hidden="true" />
-              {t.detail.edit}
-            </Link>
-          </Button>
-          {pet.archived_at ? (
-            <Button
-              variant="outline"
-              className="flex-1"
-              disabled={unarchive.isPending}
-              onClick={() =>
-                unarchive.mutate(undefined, {
-                  onSuccess: () => toast.success(t.detail.restored),
-                  onError: (e) => toast.error(e.message),
-                })
-              }
-            >
-              <ArchiveRestore aria-hidden="true" />
-              {t.detail.restore}
-            </Button>
-          ) : (
-            <Button
-              variant="outline"
-              className="flex-1"
-              disabled={archive.isPending}
-              onClick={() => {
-                if (!window.confirm(t.detail.archiveConfirm(pet.name))) return
-                archive.mutate(undefined, {
-                  onSuccess: () => toast.success(t.detail.archived),
-                  onError: (e) => toast.error(e.message),
-                })
-              }}
-            >
-              <Archive aria-hidden="true" />
-              {t.detail.archive}
-            </Button>
-          )}
-        </div>
-      )}
     </div>
   )
 }

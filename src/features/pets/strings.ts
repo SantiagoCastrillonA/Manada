@@ -51,6 +51,7 @@ export const petStrings = {
     created: 'Mascota agregada.',
     saved: 'Mascota actualizada.',
     cancel: 'Cancelar',
+    sections: { basics: 'Datos básicos', details: 'Detalles', notes: 'Notas' },
     photoFailed: 'La mascota se guardó, pero no pudimos subir la foto.',
   },
   validation: {
