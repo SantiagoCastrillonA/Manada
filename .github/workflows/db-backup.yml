@@ -1,0 +1,56 @@
+name: DB backup
+
+# El repo es público: los artifacts los puede descargar cualquiera con cuenta de GitHub,
+# así que el dump se sube SOLO cifrado (ver README, sección "Backups").
+on:
+  schedule:
+    - cron: '0 6 * * 0' # domingos 06:00 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: db-backup
+  cancel-in-progress: false
+
+jobs:
+  backup:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+      BACKUP_PASSPHRASE: ${{ secrets.BACKUP_PASSPHRASE }}
+    steps:
+      - name: Check secrets
+        run: |
+          for v in SUPABASE_DB_URL BACKUP_PASSPHRASE; do
+            if [ -z "${!v}" ]; then
+              echo "::error::Falta el secret $v (Settings > Secrets and variables > Actions). Ver README, sección Backups."
+              exit 1
+            fi
+          done
+      - uses: supabase/setup-cli@v1
+        with:
+          version: latest
+      - name: Dump schema and data
+        run: |
+          supabase db dump --db-url "$SUPABASE_DB_URL" -f schema.sql
+          supabase db dump --db-url "$SUPABASE_DB_URL" --data-only -f data.sql
+          cat schema.sql data.sql > dump.sql
+          rm schema.sql data.sql
+      - name: Encrypt and remove plain text
+        run: |
+          gpg --batch --yes --passphrase "$BACKUP_PASSPHRASE" --pinentry-mode loopback \
+            --symmetric --cipher-algo AES256 -o dump.sql.gpg dump.sql
+          rm -f dump.sql
+          test -s dump.sql.gpg
+      - name: Backup date
+        id: date
+        run: echo "value=$(date -u +%F)" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: db-backup-${{ steps.date.outputs.value }}
+          path: dump.sql.gpg
+          retention-days: 30
+          if-no-files-found: error

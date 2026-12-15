@@ -11,6 +11,7 @@ import {
 import { useState, type ComponentProps, type FormEvent, type ReactNode } from 'react'
 import { toast } from 'sonner'
 import { Button } from '@/components/ui/button'
+import { SkeletonList } from '@/components/ui/skeleton'
 import { Label } from '@/components/ui/label'
 import { FormError } from '@/features/auth/components/AuthCard'
 import { dueState, formatDateOnly, recordStrings as t } from './records'
@@ -144,12 +145,7 @@ export function RecordTab<T extends { id: string }>({
     }
   }
 
-  if (query.isPending)
-    return (
-      <p role="status" className="py-8 text-center text-muted-foreground">
-        {t.loading}
-      </p>
-    )
+  if (query.isPending) return <SkeletonList label={t.loading} rows={3} />
   if (query.isError)
     return (
       <div role="alert" className="space-y-3 py-8 text-center">

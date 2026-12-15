@@ -2,7 +2,9 @@ import { Bone, Plus } from 'lucide-react'
 import { useState } from 'react'
 import { formatInTimeZone } from 'date-fns-tz'
 import { toast } from 'sonner'
+import { QueryError } from '@/components/query-error'
 import { Button } from '@/components/ui/button'
+import { SkeletonList } from '@/components/ui/skeleton'
 import { useActiveHousehold } from '@/features/households/active-household'
 import type { TabProps } from '@/features/pets/types'
 import { useCreateDiet, useDiets, useUpdateDiet, type Diet } from '../api'
@@ -17,18 +19,8 @@ export function DietsTab({ petId, canEdit }: TabProps) {
   const update = useUpdateDiet(petId)
   const [editing, setEditing] = useState<Diet | 'new' | null>(null)
 
-  if (diets.isPending)
-    return (
-      <p role="status" className="py-8 text-center text-muted-foreground">
-        {t.loading}
-      </p>
-    )
-  if (diets.isError)
-    return (
-      <p role="alert" className="py-8 text-center text-destructive">
-        {t.loadError}
-      </p>
-    )
+  if (diets.isPending) return <SkeletonList label={t.loading} rows={3} />
+  if (diets.isError) return <QueryError message={t.loadError} onRetry={diets.refetch} />
 
   const today = formatInTimeZone(new Date(), tz, 'yyyy-MM-dd') // date columns: no conversion, just "today" in the household zone
   // Newest first: the first open diet is the current one.

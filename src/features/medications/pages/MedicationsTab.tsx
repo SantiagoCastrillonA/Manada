@@ -1,7 +1,9 @@
 import { Pill, Plus } from 'lucide-react'
 import { useState } from 'react'
 import { toast } from 'sonner'
+import { QueryError } from '@/components/query-error'
 import { Button } from '@/components/ui/button'
+import { SkeletonList } from '@/components/ui/skeleton'
 import { useSession } from '@/features/auth/session'
 import { useActiveHousehold } from '@/features/households/active-household'
 import type { TabProps } from '@/features/pets/types'
@@ -26,18 +28,8 @@ export function MedicationsTab({ petId, canEdit }: TabProps) {
   const update = useUpdateMedication(petId)
   const [editing, setEditing] = useState<Medication | 'new' | null>(null)
 
-  if (meds.isPending)
-    return (
-      <p role="status" className="py-8 text-center text-muted-foreground">
-        {t.loading}
-      </p>
-    )
-  if (meds.isError)
-    return (
-      <p role="alert" className="py-8 text-center text-destructive">
-        {t.loadError}
-      </p>
-    )
+  if (meds.isPending) return <SkeletonList label={t.loading} rows={3} />
+  if (meds.isError) return <QueryError message={t.loadError} onRetry={meds.refetch} />
 
   const now = new Date()
   const active = meds.data.filter((m) => !isFinished(m, now))

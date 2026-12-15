@@ -1,16 +1,19 @@
-import { CalendarClock, Home, PawPrint } from 'lucide-react'
+import { CalendarClock, Home, PawPrint, WifiOff } from 'lucide-react'
 import { Link, Outlet, useLocation } from 'react-router-dom'
 import { useSession } from '@/features/auth/session'
 import { useActiveHousehold } from '@/features/households/active-household'
 import { HouseholdSwitcher } from '@/features/households/components/HouseholdSwitcher'
 import { householdStrings } from '@/features/households/strings'
 import { usePushLifecycle } from '@/features/push/use-push-lifecycle'
+import { offlineStrings } from '@/lib/offline/strings'
+import { useOnline } from '@/lib/offline/use-online'
 
 export function Layout() {
   const { active } = useActiveHousehold()
   const { pathname } = useLocation()
   const { session } = useSession()
   usePushLifecycle(session?.user.id)
+  const online = useOnline()
   // Bottom nav only on household screens (not join, onboarding, login, recovery).
   const inPets = pathname === '/' || pathname.startsWith('/mascotas')
   const inHome = pathname.startsWith('/hogar')
@@ -30,6 +33,15 @@ export function Layout() {
     <div
       className={`mx-auto flex min-h-dvh w-full max-w-md flex-col px-4 py-6 ${showNav ? 'pb-[calc(7rem+env(safe-area-inset-bottom))]' : ''}`}
     >
+      {/* Always rendered so aria-live announces the change; takes space only when offline. */}
+      <div role="status" aria-live="polite">
+        {!online && (
+          <p className="neu-pressed mb-4 flex min-h-11 items-center justify-center gap-2 rounded-2xl px-3 text-sm font-semibold text-foreground">
+            <WifiOff className="size-4 shrink-0" aria-hidden="true" />
+            {offlineStrings.banner}
+          </p>
+        )}
+      </div>
       {active && (
         <header className="mb-4 flex items-center gap-3">
           <Link

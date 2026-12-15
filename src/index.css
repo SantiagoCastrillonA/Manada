@@ -200,3 +200,29 @@
     animation-duration: 0.01ms !important;
   }
 }
+
+/* Vet sheet / any printout: drop app chrome (header, bottom nav, status/offline banner, toasts). */
+@page {
+  margin: 15mm;
+}
+@media print {
+  body {
+    background: #fff;
+    padding-bottom: 0;
+  }
+  #root > div {
+    max-width: none;
+    min-height: 0;
+    padding: 0 !important;
+  }
+  #root > div > header,
+  #root > div > nav,
+  [role='status'],
+  [data-sonner-toaster] {
+    display: none !important;
+  }
+  tr,
+  li {
+    break-inside: avoid;
+  }
+}

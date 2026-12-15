@@ -1,5 +1,7 @@
 import { useEffect, useRef, type KeyboardEvent } from 'react'
 import { Link, Navigate, useParams } from 'react-router-dom'
+import { QueryError } from '@/components/query-error'
+import { SkeletonList } from '@/components/ui/skeleton'
 import { usePet } from '../api'
 import { BackLink } from '../components/BackLink'
 import { PetAvatar } from '../components/PetAvatar'
@@ -15,12 +17,8 @@ export function PetDetailPage() {
   const pet = usePet(petId)
   const canEdit = useCanEdit()
 
-  if (pet.isPending)
-    return (
-      <p role="status" className="m-auto text-muted-foreground">
-        {t.loading}
-      </p>
-    )
+  if (pet.isPending) return <SkeletonList label={t.loading} rows={3} className="h-32" />
+  if (pet.isError) return <QueryError message={t.sheet.loadError} onRetry={pet.refetch} />
   if (!pet.data) return <PetNotFound />
   if (tab && !TABS.some((x) => x.slug === tab))
     return <Navigate to={`/mascotas/${pet.data.id}`} replace />

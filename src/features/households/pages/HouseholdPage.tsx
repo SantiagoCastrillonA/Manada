@@ -66,7 +66,7 @@ function HouseholdSections() {
 
       <PushCard />
 
-      <AuthCard title={t.members.title}>
+      <AuthCard level={2} title={t.members.title}>
         <MembersList householdId={household.id} isAdmin={isAdmin} />
         <Button
           variant="outline"
@@ -89,7 +89,7 @@ function HouseholdSections() {
       </AuthCard>
 
       {isAdmin && (
-        <AuthCard title={t.invites.title}>
+        <AuthCard level={2} title={t.invites.title}>
           <InvitesPanel householdId={household.id} />
         </AuthCard>
       )}

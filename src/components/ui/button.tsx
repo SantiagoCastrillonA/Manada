@@ -2,6 +2,8 @@ import * as React from 'react'
 import { cva, type VariantProps } from 'class-variance-authority'
 import { cn } from '@/lib/utils'
 import { Slot } from 'radix-ui'
+import { offlineStrings } from '@/lib/offline/strings'
+import { useOnline } from '@/lib/offline/use-online'
 
 const buttonVariants = cva(
   "inline-flex shrink-0 items-center justify-center gap-2 rounded-2xl text-sm font-semibold whitespace-nowrap transition-[box-shadow,transform,background-color] duration-200 outline-none disabled:pointer-events-none disabled:opacity-50 disabled:shadow-none [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
@@ -40,12 +42,17 @@ function Button({
   variant = 'default',
   size = 'default',
   asChild = false,
+  type,
+  disabled,
+  title,
   ...props
 }: React.ComponentProps<'button'> &
   VariantProps<typeof buttonVariants> & {
     asChild?: boolean
   }) {
   const Comp = asChild ? Slot.Root : 'button'
+  // Offline is read-only: submit buttons are disabled automatically.
+  const offlineSubmit = !useOnline() && !asChild && type === 'submit'
 
   return (
     <Comp
@@ -53,6 +60,9 @@ function Button({
       data-variant={variant}
       data-size={size}
       className={cn(buttonVariants({ variant, size, className }))}
+      type={type}
+      disabled={disabled || offlineSubmit}
+      title={offlineSubmit ? offlineStrings.submitDisabled : title}
       {...props}
     />
   )

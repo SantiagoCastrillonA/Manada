@@ -31,7 +31,7 @@ export function OnboardingPage() {
           onSubmit={(v) => create.mutate(v, { onSuccess: setActive })}
         />
       </AuthCard>
-      <AuthCard title={t.onboarding.joinTitle}>
+      <AuthCard level={2} title={t.onboarding.joinTitle}>
         <form
           noValidate
           className="space-y-4"

@@ -4,7 +4,11 @@ import {
   createHandlerBoundToURL,
   precacheAndRoute,
 } from 'workbox-precaching'
+import { CacheableResponsePlugin } from 'workbox-cacheable-response'
+import { ExpirationPlugin } from 'workbox-expiration'
 import { NavigationRoute, registerRoute } from 'workbox-routing'
+import { CacheFirst } from 'workbox-strategies'
+import { stripSignedToken } from './lib/offline/cache-key'
 import { buildNotification, parsePushPayload, resolveClickTarget } from './lib/push-payload'
 
 declare const self: ServiceWorkerGlobalScope
@@ -27,6 +31,21 @@ cleanupOutdatedCaches()
 
 // SPA navigation fallback to the precached index.html
 registerRoute(new NavigationRoute(createHandlerBoundToURL('index.html')))
+
+// Pet images (signed Storage URLs): cache-first so they show offline. The key drops `token`
+// because every signed URL differs. Opaque responses (status 0) can come from cross-origin <img>.
+registerRoute(
+  // shortcut: matches by Storage path on any origin (SW has no env); tighten if other hosts use it.
+  ({ url }) => /\/storage\/v1\/object\/(sign|authenticated)\//.test(url.pathname),
+  new CacheFirst({
+    cacheName: 'pet-images',
+    plugins: [
+      { cacheKeyWillBeUsed: async ({ request }) => stripSignedToken(request.url) },
+      new CacheableResponsePlugin({ statuses: [0, 200] }),
+      new ExpirationPlugin({ maxEntries: 300, maxAgeSeconds: 30 * 24 * 60 * 60 }),
+    ],
+  }),
+)
 
 // Web Push (payload built by supabase/functions/send-reminders).
 self.addEventListener('push', (event) => {

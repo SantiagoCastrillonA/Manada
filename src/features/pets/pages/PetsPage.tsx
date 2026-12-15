@@ -2,7 +2,9 @@ import { LogOut, PawPrint, Plus } from 'lucide-react'
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { toast } from 'sonner'
+import { QueryError } from '@/components/query-error'
 import { Button } from '@/components/ui/button'
+import { SkeletonList } from '@/components/ui/skeleton'
 import { useProfile, useSignOut } from '@/features/auth/api'
 import { useSession } from '@/features/auth/session'
 import { authStrings } from '@/features/auth/strings'
@@ -40,13 +42,9 @@ export function PetsPage() {
 
       <h2 className="text-lg font-semibold text-muted-foreground">{t.title}</h2>
       {pets.isPending ? (
-        <p role="status" className="text-muted-foreground">
-          {t.loading}
-        </p>
+        <SkeletonList label={t.loading} rows={3} />
       ) : pets.isError ? (
-        <p role="alert" className="text-destructive">
-          {t.loadError}
-        </p>
+        <QueryError message={t.loadError} onRetry={pets.refetch} />
       ) : pets.data.length === 0 ? (
         <div className="space-y-3 rounded-3xl neu-inset p-8 text-center">
           <PawPrint className="mx-auto size-16 text-ring/50" aria-hidden="true" />

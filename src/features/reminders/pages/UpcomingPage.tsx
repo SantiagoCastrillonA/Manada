@@ -1,6 +1,7 @@
 import { CalendarClock, Plus } from 'lucide-react'
 import { useMemo, useState } from 'react'
 import { Button } from '@/components/ui/button'
+import { SkeletonList } from '@/components/ui/skeleton'
 import { useSession } from '@/features/auth/session'
 import { useActiveHousehold } from '@/features/households/active-household'
 import { usePets } from '@/features/pets/api'
@@ -60,9 +61,7 @@ export function UpcomingPage() {
       )}
 
       {query.isPending ? (
-        <p role="status" className="py-8 text-center text-muted-foreground">
-          {t.loading}
-        </p>
+        <SkeletonList label={t.loading} rows={3} />
       ) : query.isError ? (
         <div role="alert" className="space-y-3 py-8 text-center">
           <p className="text-destructive">{t.loadError}</p>

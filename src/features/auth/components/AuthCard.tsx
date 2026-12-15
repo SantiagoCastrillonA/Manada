@@ -7,11 +7,14 @@ export function AuthCard({
   title,
   description,
   brand,
+  level = 1,
   children,
 }: {
   title: string
   description?: string
   brand?: boolean
+  /** Heading level of the title: 1 for the page's main card, 2 for later cards. */
+  level?: 1 | 2
   children: ReactNode
 }) {
   return (
@@ -24,7 +27,9 @@ export function AuthCard({
       )}
       <Card>
         <CardHeader>
-          <CardTitle className="text-2xl font-bold">{title}</CardTitle>
+          <CardTitle role="heading" aria-level={level} className="text-2xl font-bold">
+            {title}
+          </CardTitle>
           {description && <CardDescription>{description}</CardDescription>}
         </CardHeader>
         <CardContent className="space-y-4">{children}</CardContent>

@@ -1,6 +1,8 @@
 import { FileText, Upload } from 'lucide-react'
 import { useState } from 'react'
+import { QueryError } from '@/components/query-error'
 import { Button } from '@/components/ui/button'
+import { SkeletonList } from '@/components/ui/skeleton'
 import type { TabProps } from '@/features/pets/types'
 import { useDocuments, type PetDocument } from '../api'
 import { DocumentEditForm } from '../components/DocumentEditForm'
@@ -17,18 +19,8 @@ export function DocumentsTab({ petId, canEdit }: TabProps) {
   const [editing, setEditing] = useState<PetDocument | null>(null)
   const [filter, setFilter] = useState<Kind | null>(null)
 
-  if (docs.isPending)
-    return (
-      <p role="status" className="py-8 text-center text-muted-foreground">
-        {t.loading}
-      </p>
-    )
-  if (docs.isError)
-    return (
-      <p role="alert" className="py-8 text-center text-destructive">
-        {t.loadError}
-      </p>
-    )
+  if (docs.isPending) return <SkeletonList label={t.loading} rows={3} />
+  if (docs.isError) return <QueryError message={t.loadError} onRetry={docs.refetch} />
 
   const shown = filter ? docs.data.filter((d) => d.kind === filter) : docs.data
   const chip = (label: string, value: Kind | null) => (

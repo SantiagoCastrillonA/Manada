@@ -4,6 +4,7 @@ import {
   Cake,
   CalendarDays,
   CircleHelp,
+  FileDown,
   Palette,
   Pencil,
   ScanLine,
@@ -124,6 +125,13 @@ export function PetSummary({ pet, canEdit }: { pet: Pet; canEdit: boolean }) {
           {pet.notes || t.detail.noData}
         </p>
       </section>
+
+      <Button asChild variant="outline" className="w-full">
+        <Link to={`/mascotas/${pet.id}/ficha`}>
+          <FileDown aria-hidden="true" />
+          {t.sheet.open}
+        </Link>
+      </Button>
 
       {canEdit && (
         <div className="flex gap-3 pt-2">

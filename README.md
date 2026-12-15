@@ -133,3 +133,35 @@ Los recordatorios se generan en la BD (triggers) y `pg_cron` llama cada minuto a
 6. **iOS (16.4 o superior)**: las notificaciones solo funcionan con la PWA instalada. El usuario debe abrir Manada en Safari, tocar Compartir → _Agregar a pantalla de inicio_, abrirla desde el ícono y pulsar "Activar recordatorios" (el permiso solo se puede pedir desde un botón).
 
 Nunca subas al repo la clave VAPID privada, `CRON_SECRET` ni `service_role`.
+
+## Backups
+
+Supabase Free **no incluye backups propios**. El workflow `.github/workflows/db-backup.yml` hace un dump de la BD cada domingo a las 06:00 UTC (y a mano desde Actions > "DB backup" > Run workflow). Incluye esquema y datos de `public`; **no** incluye los usuarios de Auth ni los archivos de Storage. Como la lectura de la BD cuenta como actividad, también ayuda a que el proyecto Free no se pause por inactividad.
+
+El repo es público y los artifacts los puede descargar cualquiera con cuenta de GitHub, por eso el dump se cifra con GPG (AES256) antes de subirse. Solo se publica `dump.sql.gpg` (retención de 30 días, nombre `db-backup-AAAA-MM-DD`); el texto plano se borra del runner.
+
+### Secretos **[MANUAL]**
+
+En GitHub: Settings > Secrets and variables > Actions > New repository secret.
+
+- `SUPABASE_DB_URL` **[MANUAL]**: cadena de conexión Postgres. En Supabase: Project Settings > Database > Connection string. Los runners de GitHub solo tienen IPv4, así que usa la del **pooler en modo session** (puerto 5432, host `...pooler.supabase.com`, usuario `postgres.<ref>`); la conexión directa (`db.<ref>.supabase.co`) solo sirve si tu proyecto tiene IPv4 habilitado. Sustituye `[YOUR-PASSWORD]` por la contraseña de la BD.
+- `BACKUP_PASSPHRASE` **[MANUAL]**: frase larga y aleatoria para cifrar. Guárdala en un gestor de contraseñas: sin ella los backups no se pueden abrir.
+
+Si falta alguno, el workflow falla de inmediato con un error claro.
+
+### Descargar y descifrar
+
+1. Actions > "DB backup" > la ejecución que quieras > Artifacts > descarga `db-backup-AAAA-MM-DD` y descomprime el zip.
+2. `gpg --output dump.sql --decrypt dump.sql.gpg` (pide la `BACKUP_PASSPHRASE`).
+
+### Restaurar en una BD local para probar
+
+El dump trae esquema y datos, así que restáuralo en un Postgres vacío (no sobre la BD de `supabase start`, que ya tiene el esquema de las migraciones):
+
+```
+docker run --rm -d --name manada-restore -e POSTGRES_PASSWORD=postgres -p 54399:5432 supabase/postgres
+psql "postgresql://postgres:postgres@127.0.0.1:54399/postgres" -f dump.sql
+docker rm -f manada-restore
+```
+
+Los usuarios de Auth no van en el dump: si algún error menciona `auth.users`, es esperable y no afecta a las demás tablas. Nunca restaures sobre producción sin haber probado antes el backup.
