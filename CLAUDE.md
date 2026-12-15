@@ -1,4 +1,4 @@
-# PetCare
+# Manada
 
 PWA para gestionar el cuidado de mascotas de un hogar (SPA sin SSR, instalable, con recordatorios push).
 

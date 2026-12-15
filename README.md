@@ -1,4 +1,4 @@
-# PetCare
+# Manada
 
 PWA para gestionar el cuidado de las mascotas de un hogar: fichas, recordatorios y notificaciones push. SPA en React + Vite + TypeScript con backend en Supabase, desplegada en Cloudflare Pages.
 
@@ -68,9 +68,9 @@ Todo este bloque es **[MANUAL]**:
    - **Resend**: host `smtp.resend.com`, puerto `465`, usuario `resend`, clave = API key de Resend.
    - **Brevo**: host `smtp-relay.brevo.com`, puerto `587`, usuario y clave SMTP que da Brevo en *SMTP & API*.
 2. Verifica tu dominio en el proveedor añadiendo en tu DNS los registros SPF y DKIM que te indique (sin esto el correo cae en spam). Espera a que aparezca como verificado.
-3. En Supabase: Dashboard → Authentication → SMTP Settings → activa *Enable Custom SMTP* y rellena host, puerto, usuario, clave, y el remitente (correo de un dominio verificado y nombre, por ejemplo `PetCare <no-reply@tudominio.com>`).
+3. En Supabase: Dashboard → Authentication → SMTP Settings → activa *Enable Custom SMTP* y rellena host, puerto, usuario, clave, y el remitente (correo de un dominio verificado y nombre, por ejemplo `Manada <no-reply@tudominio.com>`).
 4. Authentication → URL Configuration:
-   - **Site URL**: la URL de producción (por ejemplo `https://petcare.pages.dev`).
+   - **Site URL**: la URL de producción (por ejemplo `https://manada.<subdominio>.workers.dev`).
    - **Redirect URLs**: añade la URL de producción y, para desarrollo, `http://localhost:5173/**`.
 5. Authentication → Sign In / Providers → Email: deja activada la confirmación de correo (*Confirm email*) y fija la longitud mínima de contraseña en 8.
 

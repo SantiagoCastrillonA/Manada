@@ -20,8 +20,8 @@ export default defineConfig({
       registerType: 'prompt',
       injectRegister: 'auto',
       manifest: {
-        name: 'PetCare',
-        short_name: 'PetCare',
+        name: 'Manada',
+        short_name: 'Manada',
         description: 'Cuidado de tus mascotas: salud, recordatorios y rutinas.',
         lang: 'es',
         dir: 'ltr',

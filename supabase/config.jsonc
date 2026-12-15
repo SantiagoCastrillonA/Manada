@@ -289,11 +289,11 @@
 
       "template": {
         "confirmation": {
-          "subject": "Confirma tu correo en PetCare",
+          "subject": "Confirma tu correo en Manada",
           "content_path": "./supabase/templates/confirmation.html"
         },
         "recovery": {
-          "subject": "Restablece tu contraseña de PetCare",
+          "subject": "Restablece tu contraseña de Manada",
           "content_path": "./supabase/templates/recovery.html"
         }
       },
