@@ -1,3 +1,4 @@
+import { Share2, UserPlus, X } from 'lucide-react'
 import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { toast } from 'sonner'
@@ -72,6 +73,7 @@ export function InvitesPanel({ householdId }: { householdId: string }) {
         />
         <p className="text-sm text-muted-foreground">{t.invites.expiresHint}</p>
         <Button type="submit" className="w-full" disabled={create.isPending}>
+          <UserPlus aria-hidden="true" />
           {t.invites.create}
         </Button>
       </form>
@@ -90,6 +92,7 @@ export function InvitesPanel({ householdId }: { householdId: string }) {
               </p>
             </div>
             <Button size="sm" onClick={() => shareInvite(i.code)}>
+              <Share2 aria-hidden="true" />
               {t.invites.share}
             </Button>
             <Button
@@ -103,6 +106,7 @@ export function InvitesPanel({ householdId }: { householdId: string }) {
                 })
               }
             >
+              <X aria-hidden="true" />
               {t.invites.revoke}
             </Button>
           </li>

@@ -6,6 +6,8 @@ export const householdStrings = {
   roles: { admin: 'Administrador', editor: 'Editor', viewer: 'Solo lectura' },
   switcher: 'Hogar activo',
   settingsLink: 'Mi hogar',
+  appName: 'Manada',
+  nav: { label: 'Navegación principal', pets: 'Mascotas' },
   homeActive: 'Hogar activo:',
   onboarding: {
     title: 'Bienvenido a Manada',

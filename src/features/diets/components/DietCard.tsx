@@ -1,3 +1,4 @@
+import { Check, Pencil, Trash2 } from 'lucide-react'
 import { format, parseISO } from 'date-fns'
 import { es } from 'date-fns/locale'
 import { toast } from 'sonner'
@@ -56,6 +57,7 @@ export function DietCard({
       {canEdit && (
         <div className="flex flex-wrap gap-2">
           <Button variant="outline" onClick={onEdit}>
+            <Pencil aria-hidden="true" />
             {t.actions.edit}
           </Button>
           {!diet.ended_on && (
@@ -70,6 +72,7 @@ export function DietCard({
                 )
               }}
             >
+              <Check aria-hidden="true" />
               {t.actions.finish}
             </Button>
           )}
@@ -82,6 +85,7 @@ export function DietCard({
               remove.mutate(diet.id, { onSuccess: () => toast.success(t.actions.deleted), onError })
             }}
           >
+            <Trash2 aria-hidden="true" />
             {t.actions.delete}
           </Button>
         </div>

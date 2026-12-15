@@ -1,3 +1,4 @@
+import { tabIcons } from '@/features/pets/tab-icons'
 import { lazy, Suspense } from 'react'
 import type { TabProps } from '@/features/pets/types'
 import { RecordTab } from '@/features/vaccinations/shared/parts'
@@ -16,6 +17,7 @@ export function WeightsTab({ petId, canEdit }: TabProps) {
       query={query}
       canEdit={canEdit}
       addLabel={t.add}
+      Icon={tabIcons.weights}
       emptyTitle={t.empty.title}
       emptyBody={t.empty.body}
       deleteConfirm={(w) => t.deleteConfirm(formatDateOnly(w.measured_on))}

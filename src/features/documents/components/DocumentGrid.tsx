@@ -1,3 +1,4 @@
+import { FileText, Pencil } from 'lucide-react'
 import { useState } from 'react'
 import { format, parseISO } from 'date-fns'
 import { es } from 'date-fns/locale'
@@ -23,9 +24,7 @@ function Tile({
   const name = nameOf(doc)
   const media = isPdf(doc) ? (
     <span className="flex size-full flex-col items-center justify-center gap-1 text-muted-foreground">
-      <span aria-hidden="true" className="text-4xl">
-        📄
-      </span>
+      <FileText className="size-10" aria-hidden="true" />
       <span className="text-xs font-medium">{t.viewer.pdf}</span>
     </span>
   ) : url.data ? (
@@ -58,6 +57,7 @@ function Tile({
       </p>
       {onEdit && (
         <Button variant="outline" size="sm" className="w-full" onClick={onEdit}>
+          <Pencil aria-hidden="true" />
           {t.detail.edit}
         </Button>
       )}

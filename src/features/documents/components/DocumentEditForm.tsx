@@ -1,3 +1,4 @@
+import { Save, Trash2, X } from 'lucide-react'
 import { useState } from 'react'
 import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
@@ -77,6 +78,7 @@ export function DocumentEditForm({ doc, onDone }: { doc: PetDocument; onDone: ()
       <FormError message={error} />
       <div className="flex flex-wrap gap-3">
         <Button type="button" variant="outline" onClick={onDone}>
+          <X aria-hidden="true" />
           {t.detail.cancel}
         </Button>
         <Button
@@ -95,9 +97,11 @@ export function DocumentEditForm({ doc, onDone }: { doc: PetDocument; onDone: ()
             })
           }}
         >
+          <Trash2 aria-hidden="true" />
           {t.detail.delete}
         </Button>
         <Button type="submit" className="flex-1" disabled={update.isPending}>
+          <Save aria-hidden="true" />
           {t.detail.save}
         </Button>
       </div>

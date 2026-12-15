@@ -1,3 +1,4 @@
+import { LogOut } from 'lucide-react'
 import { useNavigate } from 'react-router-dom'
 import { toast } from 'sonner'
 import { Button } from '@/components/ui/button'
@@ -78,6 +79,7 @@ function HouseholdSections() {
               })
           }}
         >
+          <LogOut aria-hidden="true" />
           {t.members.leave}
         </Button>
       </AuthCard>

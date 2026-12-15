@@ -1,3 +1,4 @@
+import { Save, X } from 'lucide-react'
 import { useState } from 'react'
 import { useForm, useWatch } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
@@ -163,9 +164,11 @@ export function DietForm({
       <FormError message={error} />
       <div className="flex gap-3">
         <Button type="button" variant="outline" className="flex-1" onClick={onCancel}>
+          <X aria-hidden="true" />
           {t.form.cancel}
         </Button>
         <Button type="submit" className="flex-1" disabled={isSubmitting}>
+          <Save aria-hidden="true" />
           {diet ? t.form.save : t.form.create}
         </Button>
       </div>

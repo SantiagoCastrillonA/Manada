@@ -1,3 +1,4 @@
+import { Upload, X } from 'lucide-react'
 import { useState } from 'react'
 import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
@@ -145,9 +146,11 @@ export function DocumentUploadForm({
           onClick={onCancel}
           disabled={upload.isPending}
         >
+          <X aria-hidden="true" />
           {t.upload.cancel}
         </Button>
         <Button type="submit" className="flex-1" disabled={upload.isPending}>
+          <Upload aria-hidden="true" />
           {upload.isPending ? t.upload.uploading : t.upload.submit}
         </Button>
       </div>

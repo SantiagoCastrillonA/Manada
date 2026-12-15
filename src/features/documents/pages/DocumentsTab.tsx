@@ -1,3 +1,4 @@
+import { FileText, Upload } from 'lucide-react'
 import { useState } from 'react'
 import { Button } from '@/components/ui/button'
 import type { TabProps } from '@/features/pets/types'
@@ -55,6 +56,7 @@ export function DocumentsTab({ petId, canEdit }: TabProps) {
       ) : (
         canEdit && (
           <Button className="w-full" onClick={() => setAdding(true)}>
+            <Upload aria-hidden="true" />
             {t.add}
           </Button>
         )
@@ -66,9 +68,10 @@ export function DocumentsTab({ petId, canEdit }: TabProps) {
         </div>
       )}
       {shown.length === 0 ? (
-        <p className="py-8 text-center text-muted-foreground">
-          {docs.data.length === 0 ? t.empty : t.emptyFiltered}
-        </p>
+        <div className="py-8 text-center text-muted-foreground">
+          <FileText className="mx-auto mb-2 size-10" aria-hidden="true" />
+          <p>{docs.data.length === 0 ? t.empty : t.emptyFiltered}</p>
+        </div>
       ) : (
         <DocumentGrid
           docs={shown}

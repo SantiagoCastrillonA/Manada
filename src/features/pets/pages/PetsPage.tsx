@@ -1,3 +1,4 @@
+import { LogOut, PawPrint, Plus } from 'lucide-react'
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { toast } from 'sonner'
@@ -29,7 +30,10 @@ export function PetsPage() {
         </h1>
         {canEdit && (
           <Button asChild>
-            <Link to="/mascotas/nueva">{t.add}</Link>
+            <Link to="/mascotas/nueva">
+              <Plus aria-hidden="true" />
+              {t.add}
+            </Link>
           </Button>
         )}
       </div>
@@ -45,14 +49,15 @@ export function PetsPage() {
         </p>
       ) : pets.data.length === 0 ? (
         <div className="space-y-3 rounded-xl border border-dashed p-6 text-center">
-          <p className="text-4xl" aria-hidden>
-            🐾
-          </p>
+          <PawPrint className="mx-auto size-10 text-muted-foreground" aria-hidden="true" />
           <p className="font-medium">{t.empty.title}</p>
           <p className="text-sm text-muted-foreground">{t.empty.body}</p>
           {canEdit && (
             <Button asChild>
-              <Link to="/mascotas/nueva">{t.add}</Link>
+              <Link to="/mascotas/nueva">
+                <Plus aria-hidden="true" />
+                {t.add}
+              </Link>
             </Button>
           )}
         </div>
@@ -82,6 +87,7 @@ export function PetsPage() {
         disabled={signOut.isPending}
         onClick={() => signOut.mutate(undefined, { onError: (e) => toast.error(e.message) })}
       >
+        <LogOut aria-hidden="true" />
         {authStrings.logout}
       </Button>
     </div>

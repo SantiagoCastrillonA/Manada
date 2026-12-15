@@ -1,3 +1,4 @@
+import { Check, Pencil, Pill, Save, Trash2 } from 'lucide-react'
 import { useState } from 'react'
 import { formatDistanceToNow } from 'date-fns'
 import { es } from 'date-fns/locale'
@@ -83,6 +84,7 @@ export function MedicationCard({ med, logs, petId, tz, canEdit, finished, userId
             aria-expanded={showForm}
             onClick={() => setShowForm((v) => !v)}
           >
+            <Pill aria-hidden="true" />
             {t.dose.register}
           </Button>
         )}
@@ -98,6 +100,7 @@ export function MedicationCard({ med, logs, petId, tz, canEdit, finished, userId
         {canEdit && (
           <>
             <Button variant="outline" onClick={onEdit}>
+              <Pencil aria-hidden="true" />
               {t.actions.edit}
             </Button>
             {!finished && (
@@ -112,6 +115,7 @@ export function MedicationCard({ med, logs, petId, tz, canEdit, finished, userId
                   )
                 }}
               >
+                <Check aria-hidden="true" />
                 {t.actions.finish}
               </Button>
             )}
@@ -127,6 +131,7 @@ export function MedicationCard({ med, logs, petId, tz, canEdit, finished, userId
                 })
               }}
             >
+              <Trash2 aria-hidden="true" />
               {t.actions.delete}
             </Button>
           </>
@@ -267,6 +272,7 @@ function DoseForm({
       />
       <FormError message={error} />
       <Button type="submit" disabled={create.isPending}>
+        <Save aria-hidden="true" />
         {t.dose.save}
       </Button>
     </form>

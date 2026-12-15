@@ -1,3 +1,4 @@
+import { tabIcons } from '@/features/pets/tab-icons'
 import { useState } from 'react'
 import type { TabProps } from '@/features/pets/types'
 import { DueLabel, RecordTab } from '@/features/vaccinations/shared/parts'
@@ -37,6 +38,7 @@ export function VetVisitsTab({ petId, canEdit }: TabProps) {
       query={query}
       canEdit={canEdit}
       addLabel={t.add}
+      Icon={tabIcons.visits}
       emptyTitle={t.empty.title}
       emptyBody={t.empty.body}
       deleteConfirm={(v) => t.deleteConfirm(v.reason)}

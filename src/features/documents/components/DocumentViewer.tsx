@@ -1,3 +1,4 @@
+import { X } from 'lucide-react'
 import { useEffect, useRef, useState, type KeyboardEvent, type PointerEvent } from 'react'
 import { Button } from '@/components/ui/button'
 import { usePetFileUrl } from '@/lib/storage'
@@ -139,6 +140,7 @@ export function DocumentViewer({
           </Button>
         </div>
         <Button ref={closeBtn} variant="secondary" onClick={onClose}>
+          <X aria-hidden="true" />
           {t.viewer.close}
         </Button>
       </div>

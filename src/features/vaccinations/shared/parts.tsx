@@ -1,3 +1,13 @@
+import {
+  AlertTriangle,
+  CalendarClock,
+  Pencil,
+  Plus,
+  Save,
+  Trash2,
+  X,
+  type LucideIcon,
+} from 'lucide-react'
 import { useState, type ComponentProps, type FormEvent, type ReactNode } from 'react'
 import { toast } from 'sonner'
 import { Button } from '@/components/ui/button'
@@ -34,8 +44,12 @@ export function DueLabel({ date, label = t.dueNext }: { date: string | null; lab
     >
       {state === 'overdue' && (
         <span className="mr-1 rounded bg-destructive px-1.5 py-0.5 text-xs text-white">
+          <AlertTriangle className="mr-1 inline size-3.5 align-text-bottom" aria-hidden="true" />
           {t.overdue}
         </span>
+      )}
+      {state !== 'overdue' && (
+        <CalendarClock className="mr-1 inline size-4 align-text-bottom" aria-hidden="true" />
       )}
       {label}: {formatDateOnly(date!)}
     </p>
@@ -69,9 +83,11 @@ export function RecordForm({
       <FormError message={error} />
       <div className="flex gap-2">
         <Button type="submit" className="flex-1" disabled={busy}>
+          <Save aria-hidden="true" />
           {t.save}
         </Button>
         <Button type="button" variant="outline" onClick={onCancel} disabled={busy}>
+          <X aria-hidden="true" />
           {t.cancel}
         </Button>
       </div>
@@ -94,6 +110,7 @@ export function RecordTab<T extends { id: string }>({
   query,
   canEdit,
   addLabel,
+  Icon,
   emptyTitle,
   emptyBody,
   deleteConfirm,
@@ -105,6 +122,7 @@ export function RecordTab<T extends { id: string }>({
   query: Query<T>
   canEdit: boolean
   addLabel: string
+  Icon: LucideIcon
   emptyTitle: string
   emptyBody: string
   deleteConfirm: (item: T) => string
@@ -148,6 +166,7 @@ export function RecordTab<T extends { id: string }>({
     <div className="space-y-4">
       {canEdit && editing === undefined && (
         <Button className="w-full sm:w-auto" onClick={() => setEditing(null)}>
+          <Plus aria-hidden="true" />
           {addLabel}
         </Button>
       )}
@@ -155,6 +174,7 @@ export function RecordTab<T extends { id: string }>({
       {before}
       {items.length === 0 ? (
         <div className="rounded-lg border border-dashed p-8 text-center">
+          <Icon className="mx-auto mb-2 size-10 text-muted-foreground" aria-hidden="true" />
           <p className="font-medium">{emptyTitle}</p>
           <p className="mt-1 text-sm text-muted-foreground">{emptyBody}</p>
         </div>
@@ -167,9 +187,11 @@ export function RecordTab<T extends { id: string }>({
                 canEdit && (
                   <div className="mt-3 flex gap-2">
                     <Button size="sm" variant="outline" onClick={() => setEditing(item)}>
+                      <Pencil aria-hidden="true" />
                       {t.edit}
                     </Button>
                     <Button size="sm" variant="outline" onClick={() => remove(item)}>
+                      <Trash2 aria-hidden="true" />
                       {t.delete}
                     </Button>
                   </div>

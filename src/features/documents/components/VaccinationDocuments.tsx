@@ -1,3 +1,4 @@
+import { Camera } from 'lucide-react'
 import { useState } from 'react'
 import { Button } from '@/components/ui/button'
 import { useDocuments } from '../api'
@@ -48,6 +49,7 @@ export function VaccinationDocuments({
           />
         ) : (
           <Button variant="outline" onClick={() => setAdding(true)}>
+            <Camera aria-hidden="true" />
             {t.vaccination.attach}
           </Button>
         ))}

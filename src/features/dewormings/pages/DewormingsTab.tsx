@@ -1,3 +1,4 @@
+import { tabIcons } from '@/features/pets/tab-icons'
 import type { TabProps } from '@/features/pets/types'
 import { DueLabel, RecordTab } from '@/features/vaccinations/shared/parts'
 import { formatDateOnly } from '@/features/vaccinations/shared/records'
@@ -13,6 +14,7 @@ export function DewormingsTab({ petId, canEdit }: TabProps) {
       query={query}
       canEdit={canEdit}
       addLabel={t.add}
+      Icon={tabIcons.dewormings}
       emptyTitle={t.empty.title}
       emptyBody={t.empty.body}
       deleteConfirm={(d) => t.deleteConfirm(d.product)}

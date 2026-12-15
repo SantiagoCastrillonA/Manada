@@ -1,3 +1,4 @@
+import { Bone, Plus } from 'lucide-react'
 import { useState } from 'react'
 import { formatInTimeZone } from 'date-fns-tz'
 import { toast } from 'sonner'
@@ -67,12 +68,16 @@ export function DietsTab({ petId, canEdit }: TabProps) {
       ) : (
         canEdit && (
           <Button className="w-full" onClick={() => setEditing('new')}>
+            <Plus aria-hidden="true" />
             {t.add}
           </Button>
         )
       )}
       {diets.data.length === 0 && (
-        <p className="py-8 text-center text-muted-foreground">{t.empty}</p>
+        <div className="py-8 text-center text-muted-foreground">
+          <Bone className="mx-auto mb-2 size-10" aria-hidden="true" />
+          <p>{t.empty}</p>
+        </div>
       )}
       {current && (
         <section aria-labelledby="diet-current" className="space-y-3">

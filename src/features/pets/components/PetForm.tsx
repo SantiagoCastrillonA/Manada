@@ -1,3 +1,4 @@
+import { Save } from 'lucide-react'
 import { useEffect, useMemo, useState } from 'react'
 import { useForm, useWatch } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
@@ -196,6 +197,7 @@ export function PetForm({
 
       <FormError message={error} />
       <Button type="submit" className="w-full" disabled={busy}>
+        <Save className="size-4" aria-hidden="true" />
         {uploading ? t.form.uploading : pet ? t.form.save : t.form.create}
       </Button>
     </form>

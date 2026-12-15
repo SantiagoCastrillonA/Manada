@@ -1,3 +1,4 @@
+import { Archive, ArchiveRestore, Pencil } from 'lucide-react'
 import { useEffect, useRef, type KeyboardEvent } from 'react'
 import { Link, Navigate, useParams } from 'react-router-dom'
 import { toast } from 'sonner'
@@ -7,7 +8,7 @@ import { petAge } from '../age'
 import { PetAvatar } from '../components/PetAvatar'
 import { speciesLabel } from '../species'
 import { petStrings as t } from '../strings'
-import { SUMMARY_LABEL, TABS } from '../tabs'
+import { SUMMARY_ICON, SUMMARY_LABEL, TABS } from '../tabs'
 import { useCanEdit } from '../use-can-edit'
 import { PetNotFound } from './PetNotFound'
 
@@ -66,7 +67,7 @@ export function PetDetailPage() {
 
 function PetTabs({ petId, active }: { petId: string; active?: string }) {
   const list = useRef<HTMLDivElement>(null)
-  const items = [{ slug: 'resumen', label: SUMMARY_LABEL }, ...TABS]
+  const items = [{ slug: 'resumen', label: SUMMARY_LABEL, Icon: SUMMARY_ICON }, ...TABS]
   const selected = active ?? 'resumen'
 
   useEffect(() => {
@@ -99,7 +100,7 @@ function PetTabs({ petId, active }: { petId: string; active?: string }) {
       onKeyDown={onKeyDown}
       className="-mx-4 flex gap-1 overflow-x-auto border-b px-4"
     >
-      {items.map(({ slug, label }) => {
+      {items.map(({ slug, label, Icon }) => {
         const isActive = slug === selected
         return (
           <Link
@@ -110,8 +111,9 @@ function PetTabs({ petId, active }: { petId: string; active?: string }) {
             aria-controls="pet-tabpanel"
             tabIndex={isActive ? 0 : -1}
             to={slug === 'resumen' ? `/mascotas/${petId}` : `/mascotas/${petId}/${slug}`}
-            className={`inline-flex min-h-11 shrink-0 items-center border-b-2 px-3 text-sm whitespace-nowrap outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50 ${isActive ? 'border-primary font-semibold text-foreground' : 'border-transparent text-muted-foreground'}`}
+            className={`inline-flex min-h-11 shrink-0 items-center gap-2 border-b-2 px-3 text-sm whitespace-nowrap outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50 ${isActive ? 'border-primary font-semibold text-foreground' : 'border-transparent text-muted-foreground'}`}
           >
+            <Icon className="size-5 shrink-0" aria-hidden="true" />
             {label}
           </Link>
         )
@@ -156,7 +158,10 @@ function Summary({ pet, canEdit }: { pet: Pet; canEdit: boolean }) {
       {canEdit && (
         <div className="flex gap-3">
           <Button asChild variant="outline" className="flex-1">
-            <Link to={`/mascotas/${pet.id}/editar`}>{t.detail.edit}</Link>
+            <Link to={`/mascotas/${pet.id}/editar`}>
+              <Pencil aria-hidden="true" />
+              {t.detail.edit}
+            </Link>
           </Button>
           {pet.archived_at ? (
             <Button
@@ -170,6 +175,7 @@ function Summary({ pet, canEdit }: { pet: Pet; canEdit: boolean }) {
                 })
               }
             >
+              <ArchiveRestore aria-hidden="true" />
               {t.detail.restore}
             </Button>
           ) : (
@@ -185,6 +191,7 @@ function Summary({ pet, canEdit }: { pet: Pet; canEdit: boolean }) {
                 })
               }}
             >
+              <Archive aria-hidden="true" />
               {t.detail.archive}
             </Button>
           )}

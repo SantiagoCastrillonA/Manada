@@ -1,3 +1,4 @@
+import { tabIcons } from '@/features/pets/tab-icons'
 import { VaccinationDocuments } from '@/features/documents/components/VaccinationDocuments'
 import type { TabProps } from '@/features/pets/types'
 import { DueLabel, RecordTab } from '../shared/parts'
@@ -14,6 +15,7 @@ export function VaccinationsTab({ petId, canEdit }: TabProps) {
       query={query}
       canEdit={canEdit}
       addLabel={t.add}
+      Icon={tabIcons.vaccinations}
       emptyTitle={t.empty.title}
       emptyBody={t.empty.body}
       deleteConfirm={(v) => t.deleteConfirm(v.vaccine_name)}

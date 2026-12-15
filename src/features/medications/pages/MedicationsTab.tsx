@@ -1,3 +1,4 @@
+import { Pill, Plus } from 'lucide-react'
 import { useState } from 'react'
 import { toast } from 'sonner'
 import { Button } from '@/components/ui/button'
@@ -79,12 +80,16 @@ export function MedicationsTab({ petId, canEdit }: TabProps) {
       ) : (
         canEdit && (
           <Button className="w-full" onClick={() => setEditing('new')}>
+            <Plus aria-hidden="true" />
             {t.add}
           </Button>
         )
       )}
       {meds.data.length === 0 && (
-        <p className="py-8 text-center text-muted-foreground">{t.empty}</p>
+        <div className="py-8 text-center text-muted-foreground">
+          <Pill className="mx-auto mb-2 size-10" aria-hidden="true" />
+          <p>{t.empty}</p>
+        </div>
       )}
       {active.length > 0 && (
         <section aria-labelledby="meds-active" className="space-y-3">

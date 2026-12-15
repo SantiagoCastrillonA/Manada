@@ -1,15 +1,16 @@
+import { Bird, Cat, Dog, Fish, PawPrint, Rabbit, Rat, Turtle, type LucideIcon } from 'lucide-react'
 import type { PetSpecies } from './api'
 import { petStrings } from './strings'
 
-const EMOJI: Record<PetSpecies, string> = {
-  dog: '🐶',
-  cat: '🐱',
-  bird: '🐦',
-  reptile: '🦎',
-  rodent: '🐹',
-  rabbit: '🐰',
-  fish: '🐠',
-  other: '🐾',
+export const speciesIcons: Record<PetSpecies, LucideIcon> = {
+  dog: Dog,
+  cat: Cat,
+  bird: Bird,
+  reptile: Turtle,
+  rodent: Rat,
+  rabbit: Rabbit,
+  fish: Fish,
+  other: PawPrint,
 }
 
 export const SPECIES = [
@@ -22,8 +23,6 @@ export const SPECIES = [
   'fish',
   'other',
 ] as const satisfies readonly PetSpecies[]
-
-export const speciesEmoji = (s: PetSpecies) => EMOJI[s]
 
 /** Free-text species when "other", otherwise the Spanish label. */
 export function speciesLabel(s: PetSpecies, other?: string | null): string {

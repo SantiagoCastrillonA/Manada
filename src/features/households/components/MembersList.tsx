@@ -1,3 +1,4 @@
+import { Trash2 } from 'lucide-react'
 import { toast } from 'sonner'
 import { Button } from '@/components/ui/button'
 import { Label } from '@/components/ui/label'
@@ -64,6 +65,7 @@ export function MembersList({ householdId, isAdmin }: { householdId: string; isA
                     })
                 }}
               >
+                <Trash2 aria-hidden="true" />
                 {t.members.remove}
               </Button>
             )}
