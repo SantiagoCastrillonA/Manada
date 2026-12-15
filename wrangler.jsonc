@@ -1,0 +1,9 @@
+{
+  "name": "manada",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist",
+    // SPA: cualquier ruta sirve index.html
+    "not_found_handling": "single-page-application"
+  }
+}
